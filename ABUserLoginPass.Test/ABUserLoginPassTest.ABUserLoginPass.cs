@@ -1,0 +1,460 @@
+﻿using System;
+using AB.UsersPass.Model.Entity;
+using AB.UsersPass.Model.Helpers;
+using NUnit.Framework;
+
+namespace AB.UserLogin.Test
+{
+    [TestFixture]
+    public partial class ABUserLoginPassTest
+    {
+        [Test]
+        public void UserExists1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.UserExists(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void IsUserEnabled1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.IsUserEnabled(passusers.passusers_username));
+
+            passusers.passusers_enabled = false;
+            userspassmodel.PassUsers.Update(passusers);
+            
+            Assert.IsFalse(userloginpass.IsUserEnabled(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetId1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetId(passusers.passusers_username), Is.EqualTo(passusers.passusers_id));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetUserId1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetUserId(passusers.passusers_username), Is.EqualTo(passusers.users_id));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetName1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetName(passusers.passusers_username), Is.EqualTo(passusers.passusers_name));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetUsername1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetUsername(passusers.passusers_username), Is.EqualTo(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetEmail1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetEmail(passusers.passusers_username), Is.EqualTo(passusers.passusers_email));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetNumWrongLogin1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetNumWrongLogin(passusers.passusers_username), Is.EqualTo(-1));
+
+            userloginpass.Login(passusers.passusers_username, plainpassword);
+
+            Assert.That(userloginpass.GetNumWrongLogin(passusers.passusers_username), Is.EqualTo(0));
+
+            userloginpass.Login(passusers.passusers_username, plainpassword + "x");
+            userloginpass.Login(passusers.passusers_username, plainpassword + "x");
+
+            Assert.That(userloginpass.GetNumWrongLogin(passusers.passusers_username), Is.EqualTo(2));
+
+            userloginpass.Login(passusers.passusers_username, plainpassword);
+
+            Assert.That(userloginpass.GetNumWrongLogin(passusers.passusers_username), Is.EqualTo(0));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetLastLoginInfo1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetLastLoginInfo(passusers.passusers_username), Is.Null.Or.Empty);
+
+            userloginpass.Login(passusers.passusers_username, plainpassword);
+
+            Assert.That(userloginpass.GetLastLoginInfo(passusers.passusers_username), Is.Not.Null.Or.Empty);
+            
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetChangePasswordAtFirstLogin1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetRequestNewPassword1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+
+            userloginpass.RequestNewPassword(passusers.passusers_username);
+            Assert.IsTrue(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+
+            userloginpass.Login(passusers.passusers_username, plainpassword);
+
+            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void GetRequestNewPasswordToken1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetRequestNewPasswordToken(passusers.passusers_username), Is.Null.Or.Empty);
+
+            userloginpass.RequestNewPassword(passusers.passusers_username);
+            string token1 = userloginpass.GetRequestNewPasswordToken(passusers.passusers_username);
+            Assert.That(token1, Is.Not.Null.Or.Empty);
+
+            userloginpass.RequestNewPassword(passusers.passusers_username);
+            string token2 = userloginpass.GetRequestNewPasswordToken(passusers.passusers_username);
+            Assert.That(token2, Is.Not.Null.Or.Empty);
+            Assert.That(token1.CompareTo(token2), Is.Not.EqualTo(0));
+
+            userloginpass.Login(passusers.passusers_username, plainpassword);
+
+            Assert.That(userloginpass.GetRequestNewPasswordToken(passusers.passusers_username), Is.Null.Or.Empty);
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+
+        [Test]
+        public void Login1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword));
+
+            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword + "x"));
+
+            passusers.passusers_enabled = false;
+            userspassmodel.PassUsers.Update(passusers);
+
+            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void Login2_DisableUser()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.IsUserEnabled(passusers.passusers_username));
+
+            for (int i = 0; i < ABUserLoginPass.MaxNumWrongLogin; i++)
+                userloginpass.Login(passusers.passusers_username, plainpassword + "x");
+
+            Assert.IsFalse(userloginpass.IsUserEnabled(passusers.passusers_username));
+
+            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void ChangePassword1()
+        {
+            string plainpassword = GetRandomString(8);
+            string plainpassword2 = "123456Aa";
+            string[] errors = new string[] { };
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsTrue(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+
+            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword2));
+
+            errors = new string[] { };
+            Assert.IsFalse(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword + "1", plainpassword + "2", ref errors));
+
+            errors = new string[] { };
+            Assert.IsTrue(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword2, plainpassword2, ref errors));
+
+            Assert.IsFalse(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+
+            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword2));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void RequestNewPassword1()
+        {
+            string plainpassword = GetRandomString(8);
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+
+            Assert.IsTrue(userloginpass.RequestNewPassword(passusers.passusers_username));
+            Assert.IsTrue(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+        
+        [Test]
+        public void ChangePasswordFromRequest1()
+        {
+            string plainpassword = GetRandomString(8);
+            string plainpassword2 = "123456Aa";
+            string[] errors = new string[] { };
+
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword2));
+
+            userloginpass.RequestNewPassword(passusers.passusers_username);
+            string token1 = userloginpass.GetRequestNewPasswordToken(passusers.passusers_username);
+
+            errors = new string[] { };
+            Assert.IsTrue(userloginpass.ChangePasswordFromRequest(passusers.passusers_username, token1, plainpassword2, plainpassword2, ref errors));
+
+            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPasswordToken(passusers.passusers_username), Is.Null.Or.Empty);
+
+            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword2));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        
+        }
+
+    }
+}
