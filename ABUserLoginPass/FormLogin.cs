@@ -33,7 +33,12 @@ namespace AB.UserLogin
 
         private void FormLogin_Load(object sender, EventArgs e)
         {
-            button_login.Select();
+            //set form focussed
+            this.TopMost = true;
+            this.TopMost = false;
+            this.Activate();
+
+            textBox_username.Select();
         }
 
         private void button_close_Click(object sender, EventArgs e)
@@ -107,6 +112,23 @@ namespace AB.UserLogin
         private void button_forgotpassword_Click(object sender, EventArgs e)
         {
             new FormForgotPassword(userloginpass, textBox_username.Text).ShowDialog();
+        }
+        
+        private void textBox_username_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                textBox_password.Select();
+            }
+        }
+
+        private void textBox_password_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                button_login.Select();
+                button_login_Click(sender, e);
+            }
         }
     }
 }

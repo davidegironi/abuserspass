@@ -42,6 +42,12 @@ namespace AB.UsersPass.Manager
                 return;
         }
 
+        public FormPassUsers(ABUIGHFApplication uighfapplication)
+            : this()
+        {
+            ABUIGHFApplication.ReloadAfterUserLogin(uighfapplication);
+        }
+
         protected override void InitializeTabElements()
         {
             //set sort on View bindingSource

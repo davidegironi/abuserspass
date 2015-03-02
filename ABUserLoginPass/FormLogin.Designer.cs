@@ -66,6 +66,7 @@
             this.textBox_password.Name = "textBox_password";
             this.textBox_password.Size = new System.Drawing.Size(120, 20);
             this.textBox_password.TabIndex = 2;
+            this.textBox_password.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox_password_KeyDown);
             // 
             // textBox_username
             // 
@@ -73,6 +74,7 @@
             this.textBox_username.Name = "textBox_username";
             this.textBox_username.Size = new System.Drawing.Size(120, 20);
             this.textBox_username.TabIndex = 1;
+            this.textBox_username.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBox_username_KeyDown);
             // 
             // label5
             // 
@@ -127,7 +129,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(245, 200);
+            this.ClientSize = new System.Drawing.Size(245, 196);
             this.Controls.Add(this.label_messages);
             this.Controls.Add(this.button_login);
             this.Controls.Add(this.button_forgotpassword);
