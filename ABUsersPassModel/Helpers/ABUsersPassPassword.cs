@@ -129,8 +129,7 @@ namespace AB.UsersPass.Model.Helpers
             string saltValue = storedPassword.Substring(0, saltLength);
 
             //very password hashing the new one
-            HashAlgorithm hash = HashAlgorithm.Create(HashingAlgorithm);
-            string hashedPassword = HashPassword(password, saltValue, hash);
+            string hashedPassword = HashPassword(password, saltValue, hashAlgorithm);
             if (storedPassword.Equals(hashedPassword, StringComparison.Ordinal))
                 return true;
             
