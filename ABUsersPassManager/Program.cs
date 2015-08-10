@@ -45,6 +45,8 @@ namespace AB.UsersPass.Manager
                 stackTracerSenderSignSeed = "cxWsjHqu79N8",
                 stackTracerSenderFrom = ConfigurationManager.AppSettings["stacktracerSenderFrom"],
                 appWeblink = "http://www.aviobrain.com",
+                languageFolder = "lang",
+                language = "",
                 aboutLogo = null,
                 splashScreenLogo = null,
                 isLoggerEventsEnabled = true,

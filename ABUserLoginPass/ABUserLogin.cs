@@ -12,6 +12,7 @@ namespace AB.UserLogin
 {
     public class ABUserLogin : IABUserLogin
     {
+
         #region IABUserLogin Members
 
         public int Id
@@ -88,6 +89,11 @@ namespace AB.UserLogin
             {
                 MessageBox.Show("User not logged in.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+        
+        public bool IsPermissionsEnabled
+        {
+            get { return true; }
         }
 
         #endregion

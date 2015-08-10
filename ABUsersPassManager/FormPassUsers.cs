@@ -283,7 +283,7 @@ namespace AB.UsersPass.Manager
         {
             if (!(CheckButtonPermission(ButtonPermission.Add, tabElement_tabHome, false) || CheckButtonPermission(ButtonPermission.Update, tabElement_tabHome, false) || CheckButtonPermission(ButtonPermission.Remove, tabElement_tabHome, false)))
             {
-                ShowPermissionAlert(PermissionsDeniedActionText);
+                ShowPermissionAlert(languageBase.formPermissionsDeniedActionText);
                 return;
             }
 
@@ -329,7 +329,7 @@ namespace AB.UsersPass.Manager
         {
             if (!(CheckButtonPermission(ButtonPermission.Add, tabElement_tabHome, false) || CheckButtonPermission(ButtonPermission.Update, tabElement_tabHome, false) || CheckButtonPermission(ButtonPermission.Remove, tabElement_tabHome, false)))
             {
-                ShowPermissionAlert(PermissionsDeniedActionText);
+                ShowPermissionAlert(languageBase.formPermissionsDeniedActionText);
                 return;
             }
 
