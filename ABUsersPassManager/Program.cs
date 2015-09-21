@@ -11,6 +11,7 @@ using System.Configuration;
 using System.Linq;
 using System.Windows.Forms;
 using AB.UI.GHF;
+using AB.Logger;
 
 namespace AB.UsersPass.Manager
 {
@@ -51,9 +52,11 @@ namespace AB.UsersPass.Manager
                 splashScreenLogo = null,
                 isLoggerEventsEnabled = true,
                 loggerEventsConnectionString = ConfigurationManager.AppSettings["loggerEventsConnectionString"],
+                loggerEventsExpirationDays = ABLoggerEvents.DefaultExpirationDays,
                 isLoggerSQLEnabled = true,
                 loggerSQLConnectionString = ConfigurationManager.AppSettings["loggerSQLConnectionString"],
-                loggerExpirationDate = DateTime.Now.AddMonths(6)
+                loggerSQLExpirationDays = ABLoggerSQL.DefaultExpirationDays,
+				loggerSQLRecordsExpiresOnRemove = true
             });
         public static IList<AB.Permissions.ABPermissionsClient.PermissionsSchema.Permission> GetPermissionsSchema()
         {
