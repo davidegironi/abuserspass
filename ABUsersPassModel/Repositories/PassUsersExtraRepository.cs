@@ -5,18 +5,18 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Linq;
 using AB.Data.Model;
 using AB.UsersPass.Model.Entity;
 using AB.UsersPass.Model.Helpers;
+using System;
+using System.Linq;
 
 namespace AB.UsersPass.Model
 {
     public class PassUsersExtraRepository : GenericDataRepository<ugp_passusersextra, ABUsersPassModel>
     {
         public PassUsersExtraRepository() : base() { }
-        
+
         /// <summary>
         /// Check if PassUsersExtra can be added
         /// </summary>
@@ -41,7 +41,7 @@ namespace AB.UsersPass.Model
 
                 if (ret)
                 {
-                    if (List(r => r.passusersextra_key == item.passusersextra_key).Count() > 0)
+                    if (Any(r => r.passusersextra_key == item.passusersextra_key))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "Key already inserted." }).ToArray();
@@ -50,7 +50,7 @@ namespace AB.UsersPass.Model
 
                 if (ret)
                 {
-                    if (BaseModel.PassUsers.List(r => r.passusers_id == item.passusers_id).Count() <= 0)
+                    if (!BaseModel.PassUsers.Any(r => r.passusers_id == item.passusers_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "PassUser does not exists." }).ToArray();
@@ -93,8 +93,8 @@ namespace AB.UsersPass.Model
                     passusers.passusers_enabled = false;
                     passusers.passusers_notes = passusers.passusers_notes + Environment.NewLine + "User disabled. Password not changed at first login.";
                     BaseModel.PassUsers.Update(passusers);
-                    
-                    if(passusersextraToRemove.Where(r => r.passusersextra_id == passusersextra.passusersextra_id).Count() <= 0)
+
+                    if (passusersextraToRemove.Where(r => r.passusersextra_id == passusersextra.passusersextra_id).Count() <= 0)
                         passusersextraToRemove = passusersextraToRemove.Concat(new ugp_passusersextra[] { passusersextra }).ToArray();
                 }
                 else if (passusersextra.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordKey && DateTime.Compare(passusersextra.passusersextra_datetime, DateTime.Now.AddDays(ABUserPassExtraKeys.RequestNewPasswordPurgeDays)) < 0)
@@ -106,7 +106,7 @@ namespace AB.UsersPass.Model
                 {
                     if (passusersextraToRemove.Where(r => r.passusersextra_id == passusersextra.passusersextra_id).Count() <= 0)
                         passusersextraToRemove = passusersextraToRemove.Concat(new ugp_passusersextra[] { passusersextra }).ToArray();
-                }  
+                }
             }
 
             //remove passuserextra
@@ -189,7 +189,7 @@ namespace AB.UsersPass.Model
             }
             catch { }
         }
-        
+
         /// <summary>
         /// Get a new random token
         /// </summary>

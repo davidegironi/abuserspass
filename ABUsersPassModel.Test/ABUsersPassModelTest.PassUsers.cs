@@ -1,9 +1,8 @@
-﻿using System;
-using System.Linq;
-using AB.UsersGroups.Model.Entity;
+﻿using AB.UsersGroups.Model.Entity;
 using AB.UsersPass.Model.Entity;
 using AB.UsersPass.Model.Helpers;
 using NUnit.Framework;
+using System.Linq;
 
 namespace AB.UsersPass.Model.Test
 {
@@ -63,7 +62,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
-        
+
         [Test]
         public void PassUsers_Add1()
         {
@@ -88,7 +87,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
-        
+
         [Test]
         public void PassUsers_CanRemoveWithUser1()
         {
@@ -136,13 +135,13 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.That(usersgroupsmodel.Users.List(r => r.users_username == passusers_username).Count, Is.EqualTo(1));
-            Assert.That(userspassmodel.PassUsers.List(r => r.passusers_username == passusers_username).Count, Is.EqualTo(1));
+            Assert.That(usersgroupsmodel.Users.Count(r => r.users_username == passusers_username), Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsers.Count(r => r.passusers_username == passusers_username), Is.EqualTo(1));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
 
-            Assert.That(usersgroupsmodel.Users.List(r => r.users_username == passusers_username).Count, Is.EqualTo(0));
-            Assert.That(userspassmodel.PassUsers.List(r => r.passusers_username == passusers_username).Count, Is.EqualTo(0));
+            Assert.That(usersgroupsmodel.Users.Count(r => r.users_username == passusers_username), Is.EqualTo(0));
+            Assert.That(userspassmodel.PassUsers.Count(r => r.passusers_username == passusers_username), Is.EqualTo(0));
         }
 
         [Test]
@@ -184,13 +183,13 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.That(usersgroupsmodel.Users.List(r => r.users_username == passusers_username).Count, Is.EqualTo(1));
-            Assert.That(userspassmodel.PassUsers.List(r => r.passusers_username == passusers_username).Count, Is.EqualTo(1));
+            Assert.That(usersgroupsmodel.Users.Count(r => r.users_username == passusers_username), Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsers.Count(r => r.passusers_username == passusers_username), Is.EqualTo(1));
 
             userspassmodel.PassUsers.Remove(passusers);
 
-            Assert.That(usersgroupsmodel.Users.List(r => r.users_username == passusers_username).Count, Is.EqualTo(1));
-            Assert.That(userspassmodel.PassUsers.List(r => r.passusers_username == passusers_username).Count, Is.EqualTo(0));
+            Assert.That(usersgroupsmodel.Users.Count(r => r.users_username == passusers_username), Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsers.Count(r => r.passusers_username == passusers_username), Is.EqualTo(0));
 
             usersgroupsmodel.Users.Remove(usersgroupsmodel.Users.List(r => r.users_username == passusers_username).ToArray());
         }
@@ -282,7 +281,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
-        
+
         [Test]
         public void PassUsers_ChangePasswordAtFirstLoginOnAdd1()
         {
@@ -310,8 +309,8 @@ namespace AB.UsersPass.Model.Test
             passusers2.passusers_passhash = passusers_passhash2;
             userspassmodel.PassUsers.Add(passusers2);
 
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(1));
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers2.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers2.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(1));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
             userspassmodel.PassUsers.RemoveWithUser(passusers2);
@@ -332,19 +331,19 @@ namespace AB.UsersPass.Model.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(1));
 
             userspassmodel.PassUsersExtra.Remove(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).ToArray());
 
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(0));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(0));
 
             passusers.passusers_name = GetRandomString(8);
             userspassmodel.PassUsers.Update(passusers);
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(0));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(0));
 
             passusers.passusers_passhash = ABUsersPassPassword.HashPassword(GetRandomString(8));
             userspassmodel.PassUsers.Update(passusers);
-            Assert.That(userspassmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).Count, Is.EqualTo(1));
+            Assert.That(userspassmodel.PassUsersExtra.Count(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey), Is.EqualTo(1));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }

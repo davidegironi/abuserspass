@@ -28,7 +28,7 @@ namespace AB.UsersPass.Model
         {
             foreach (ugp_passusers item in items)
             {
-                ugp_users user = BaseModel.usersgroupsmodel.Users.List(r => r.users_id == item.users_id).FirstOrDefault();
+                ugp_users user = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == item.users_id);
                 if (BaseModel.usersgroupsmodel.Users.CanRemove(user))
                 {
                     //remove me
@@ -55,7 +55,7 @@ namespace AB.UsersPass.Model
 
             foreach (ugp_passusers item in items)
             {
-                ugp_users user = BaseModel.usersgroupsmodel.Users.List(r => r.users_id == item.users_id).FirstOrDefault();
+                ugp_users user = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == item.users_id);
                 if (!BaseModel.usersgroupsmodel.Users.CanRemove(true, ref errors, user))
                 {
                     ret = false;
@@ -90,7 +90,7 @@ namespace AB.UsersPass.Model
                 int users_id = -1;
                 if (BaseModel.usersgroupsmodel.Users.List(r => r.users_username == item.passusers_username).Count() > 0)
                 {
-                    users_id = BaseModel.usersgroupsmodel.Users.List(r => r.users_username == item.passusers_username).FirstOrDefault().users_id;
+                    users_id = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == item.passusers_username).users_id;
                 }
                 else
                 {
@@ -128,7 +128,7 @@ namespace AB.UsersPass.Model
             //try to update existing user too
             foreach (ugp_passusers item in items)
             {
-                ugp_users users = BaseModel.usersgroupsmodel.Users.List(r => r.users_id == item.users_id).FirstOrDefault();
+                ugp_users users = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == item.users_id);
                 if(users.users_displayname != item.passusers_name)
                 {
                     users.users_displayname = item.passusers_name;

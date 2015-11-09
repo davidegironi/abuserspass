@@ -5,24 +5,22 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.IO;
-using System.Linq;
-using System.Net.Mail;
-using System.Text;
 using AB.UsersPass.Model;
 using AB.UsersPass.Model.Entity;
 using AB.UsersPass.Model.Helpers;
 using NCrontab;
+using System;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Net.Mail;
 
 namespace AB.UsersPass.Service
 {
     public class ServiceWorker
     {
         private readonly log4net.ILog log = null;
-        
+
         private DateTime purgeNextOccurrence = DateTime.Now;
 
         private readonly string purgeExtraCronTab = "";
@@ -37,7 +35,7 @@ namespace AB.UsersPass.Service
         private readonly bool SMTP_enablessl = false;
 
         private readonly string Mail_RequestNewPassword_Subject = "";
-		private readonly string Mail_RequestNewPassword_Text = "";
+        private readonly string Mail_RequestNewPassword_Text = "";
 
         public ServiceWorker()
         {
@@ -56,7 +54,7 @@ namespace AB.UsersPass.Service
             SMTP_enablessl = Convert.ToBoolean(ConfigurationManager.AppSettings["SMTP_enablessl"]);
 
             Mail_RequestNewPassword_Subject = ConfigurationManager.AppSettings["Mail_RequestNewPassword_Subject"];
-		    Mail_RequestNewPassword_Text = ConfigurationManager.AppSettings["Mail_RequestNewPassword_Text"];
+            Mail_RequestNewPassword_Text = ConfigurationManager.AppSettings["Mail_RequestNewPassword_Text"];
         }
 
         public void Do()
@@ -114,7 +112,7 @@ namespace AB.UsersPass.Service
                     if (passusers != null)
                     {
                         userspasspmodel.PassUsersExtra.UpdateRequestNewPasswordToken(passusers.passusers_id);
-                        ugp_passusersextra passusersextrat = userspasspmodel.PassUsersExtra.List(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey).FirstOrDefault();
+                        ugp_passusersextra passusersextrat = userspasspmodel.PassUsersExtra.FirstOrDefault(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey);
                         if (passusersextrat != null)
                         {
                             string token = passusersextrat.passusersextra_value;

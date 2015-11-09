@@ -55,7 +55,7 @@ namespace AB.Data.Model.ExtCall
                 {
                     int users_id = (int)item.GetType().GetProperty("users_id").GetValue(item, null);
 
-                    if (userspassmodel.PassUsers.List(r => r.users_id == users_id).Count() > 0)
+                    if (userspassmodel.PassUsers.Any(r => r.users_id == users_id))
                     {
                         ret = false;
                         errors = errors.Concat(new string[] { "User as PassUsers dependencies." }).ToArray();

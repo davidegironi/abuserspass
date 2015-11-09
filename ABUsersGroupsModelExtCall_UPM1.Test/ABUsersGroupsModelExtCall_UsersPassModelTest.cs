@@ -36,7 +36,7 @@ namespace AB.Data.Model.ExtCall.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            ugp_users user = usersgroupsmodel.Users.List(r => r.users_id == passusers.users_id).FirstOrDefault();
+            ugp_users user = usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == passusers.users_id);
 
             Assert.IsFalse(usersgroupsmodel.Users.CanRemove(user));
 
