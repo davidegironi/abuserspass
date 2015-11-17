@@ -5,18 +5,17 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.IO;
-using System.Linq;
-using System.Windows.Forms;
 using AB.Data.Model.Helpers;
 using AB.UI.GHF;
 using AB.UsersPass.Manager.Objects.View;
 using AB.UsersPass.Model;
 using AB.UsersPass.Model.Entity;
 using AB.UsersPass.Model.Helpers;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Linq;
+using System.Windows.Forms;
 
 namespace AB.UsersPass.Manager
 {
@@ -77,8 +76,8 @@ namespace AB.UsersPass.Manager
                 PanelActions = panel_tabHome_actions,
                 PanelUpdates = panel_tabHome_updates,
 
-                BindingSourceList = vPassUsersBindingSource,
-                GetDataSourceList = GetDataSource_main,
+                ParentBindingSourceList = vPassUsersBindingSource,
+                GetParentDataSourceList = GetDataSource_main,
 
                 BindingSourceEdit = ugp_passusersBindingSource,
                 GetDataSourceEdit = GetDataSourceEdit_tabHome,
@@ -393,7 +392,7 @@ namespace AB.UsersPass.Manager
         {
             return ABUIGHFData.LoadEntityFromCurrentBindingSource<ugp_passusersextra, ABUsersPassModel>(userspasspmodel.PassUsersExtra, vPassUsersExtraBindingSource, new string[] { "passusersextra_id" });
         }
-        
+
         private void Remove_tabExtra(object item)
         {
             ABUIGHFData.Remove<ugp_passusersextra, ABUsersPassModel>(userspasspmodel.PassUsersExtra, item);
@@ -401,6 +400,6 @@ namespace AB.UsersPass.Manager
 
         #endregion
 
-        
+
     }
 }
