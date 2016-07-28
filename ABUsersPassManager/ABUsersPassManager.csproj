@@ -164,12 +164,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\packages\Ext\ABUserLoginLDAP\ABUserLoginLDAP.dll">
-      <Link>ABUserLoginLDAP.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="..\packages\Ext\ABUserLoginPass\ABUserLoginPass.dll">
-      <Link>ABUserLoginPass.dll</Link>
+    <Content Include="..\packages\Ext\ABUserLoginFaker\ABUserLoginFaker.dll">
+      <Link>ABUserLoginFaker.dll</Link>
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="ico_upa.ico" />

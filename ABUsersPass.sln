@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.31101.0
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel", "ABUsersPassModel\ABUsersPassModel.csproj", "{D3310346-9669-4D88-B9F1-5CF8D52A615C}"
 EndProject
@@ -10,12 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel.TestConsole", "ABUsersPassModel.TestConsole\ABUsersPassModel.TestConsole.csproj", "{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassManager", "ABUsersPassManager\ABUsersPassManager.csproj", "{6007980D-6DCD-497A-8387-FFAC460A641B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_UPM1", "ABUsersGroupsModelExtCall_UPM1\ABUsersGroupsModelExtCall_UPM1.csproj", "{5638D3A0-1769-4BE2-904B-7BB4821726DB}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_UPM1.Test", "ABUsersGroupsModelExtCall_UPM1.Test\ABUsersGroupsModelExtCall_UPM1.Test.csproj", "{171D1908-32D8-4497-A2B2-362B787392C6}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersGroupsModelExtCall_UPM1.TestConsole", "ABUsersGroupsModelExtCall_UPM1.TestConsole\ABUsersGroupsModelExtCall_UPM1.TestConsole.csproj", "{F738F327-A78B-401D-B23C-BA26655DBC4A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassSer", "ABUsersPassSer\ABUsersPassSer.csproj", "{58F0BCBA-97E2-4B27-9BFD-43EE1C0C46EA}"
 EndProject
@@ -49,18 +43,6 @@ Global
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{5638D3A0-1769-4BE2-904B-7BB4821726DB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{5638D3A0-1769-4BE2-904B-7BB4821726DB}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{5638D3A0-1769-4BE2-904B-7BB4821726DB}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{5638D3A0-1769-4BE2-904B-7BB4821726DB}.Release|Any CPU.Build.0 = Release|Any CPU
-		{171D1908-32D8-4497-A2B2-362B787392C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{171D1908-32D8-4497-A2B2-362B787392C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{171D1908-32D8-4497-A2B2-362B787392C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{171D1908-32D8-4497-A2B2-362B787392C6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F738F327-A78B-401D-B23C-BA26655DBC4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F738F327-A78B-401D-B23C-BA26655DBC4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F738F327-A78B-401D-B23C-BA26655DBC4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F738F327-A78B-401D-B23C-BA26655DBC4A}.Release|Any CPU.Build.0 = Release|Any CPU
 		{58F0BCBA-97E2-4B27-9BFD-43EE1C0C46EA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{58F0BCBA-97E2-4B27-9BFD-43EE1C0C46EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{58F0BCBA-97E2-4B27-9BFD-43EE1C0C46EA}.Release|Any CPU.ActiveCfg = Release|Any CPU

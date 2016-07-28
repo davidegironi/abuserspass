@@ -2,7 +2,7 @@
 
 set dbnamepermissions=abs_ugp
 set dbnameusersgroups=abs_ugp
-set dbhostname=192.168.1.226
+set dbhostname=absql01d
 set dbusername=sa
 set dbpassword=123456
 set filename=PermissionsImport.xml
