@@ -68,6 +68,9 @@
     <Reference Include="ABUIGHF">
       <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
     </Reference>
+    <Reference Include="AdvancedDataGridView">
+      <HintPath>..\..\..\ABLogger\ABLogger\packages\Ext\AdvancedDataGridView\AdvancedDataGridView.dll</HintPath>
+    </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
     </Reference>

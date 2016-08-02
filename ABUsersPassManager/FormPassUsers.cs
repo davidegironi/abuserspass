@@ -16,6 +16,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Windows.Forms;
+using Zuby.ADGV;
 
 namespace AB.UsersPass.Manager
 {
@@ -49,12 +50,9 @@ namespace AB.UsersPass.Manager
 
         protected override void InitializeTabElements()
         {
-            //set sort on View bindingSource
-            vPassUsersBindingSource.Sort = "username";
-            vPassUsersExtraBindingSource.Sort = "datetime";
-
             //set Readonly OnSetEditingMode for Controls
             DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(DataGridView));
+            DisableReadonlyCheckOnSetEditingModeControlCollection.Add(typeof(AdvancedDataGridView));
 
             //set Main BindingSource
             BindingSourceMain = vPassUsersBindingSource;
@@ -147,11 +145,22 @@ namespace AB.UsersPass.Manager
 
         private void FormPassUsers_Load(object sender, EventArgs e)
         {
+            //set main sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_main.SortASC(advancedDataGridView_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             ReloadView();
         }
 
         private object GetDataSource_main()
         {
+            //set sub sort
+            IsBindingSourceLoading = true;
+            advancedDataGridView_tabExtra_main.CleanFilterAndSort();
+            advancedDataGridView_tabExtra_main.SortASC(advancedDataGridView_tabExtra_main.Columns[1]);
+            IsBindingSourceLoading = false;
+
             IEnumerable<VPassUsers> vPassUsers =
                 userspasspmodel.PassUsers.List().Select(
                 r => new VPassUsers
@@ -165,53 +174,25 @@ namespace AB.UsersPass.Manager
             return ABDataTableUtils.ToDataTable<VPassUsers>(vPassUsers);
         }
 
-
-        #region filters
-
-        private void UnsetFilter()
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
-            IsBindingSourceLoading = true;
-            textBox_filter_username.Text = "";
-            textBox_filter_name.Text = "";
-            IsBindingSourceLoading = false;
-            SetFilter();
+            vPassUsersBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        private void SetFilter()
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
-            try
-            {
-                string filter_s = string.Empty;
-                if (textBox_filter_username.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "username LIKE '%" + textBox_filter_username.Text + "%'";
-                }
-                if (textBox_filter_name.Text.CompareTo(string.Empty) != 0)
-                {
-                    if (filter_s.CompareTo(string.Empty) != 0)
-                        filter_s += " AND ";
-                    filter_s +=
-                            "name LIKE '%" + textBox_filter_name.Text + "%'";
-                }
-                vPassUsersBindingSource.Filter = filter_s;
-            }
-            catch { }
+            vPassUsersBindingSource.Sort = advancedDataGridView_main.SortString;
         }
-
-        private void textBox_filter_username_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        private void textBox_filter_name_TextChanged(object sender, EventArgs e)
-        {
-            SetFilter();
-        }
-
-        #endregion
 
 
         #region tabHome
@@ -360,6 +341,26 @@ namespace AB.UsersPass.Manager
 
 
         #region tabExtra
+
+        /// <summary>
+        /// Filter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabExtra_main_FilterStringChanged(object sender, EventArgs e)
+        {
+            vPassUsersExtraBindingSource.Filter = advancedDataGridView_tabExtra_main.FilterString;
+        }
+
+        /// <summary>
+        /// Sorter handler
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void advancedDataGridView_tabExtra_main_SortStringChanged(object sender, EventArgs e)
+        {
+            vPassUsersExtraBindingSource.Sort = advancedDataGridView_tabExtra_main.SortString;
+        }
 
         private object GetDataSourceList_tabExtra()
         {
