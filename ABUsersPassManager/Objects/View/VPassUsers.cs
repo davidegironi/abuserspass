@@ -10,7 +10,7 @@ namespace AB.UsersPass.Manager.Objects.View
     class VPassUsers
     {
         public int passusers_id { get; set; }
-        
+
         public int users_id { get; set; }
 
         public string username { get; set; }

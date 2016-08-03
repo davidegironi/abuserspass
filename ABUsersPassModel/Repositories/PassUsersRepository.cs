@@ -5,21 +5,20 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Data.Model;
+using AB.UsersGroups.Model.Entity;
+using AB.UsersPass.Model.Entity;
 using System;
 using System.Linq;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
-using AB.Data.Model;
-using AB.UsersGroups.Model.Entity;
-using AB.UsersPass.Model.Entity;
-using AB.UsersPass.Model.Helpers;
 
 namespace AB.UsersPass.Model
 {
     public class PassUsersRepository : GenericDataRepository<ugp_passusers, ABUsersPassModel>
     {
         public PassUsersRepository() : base() { }
-        
+
         /// <summary>
         /// Remove PassUsers and Users binded if possible
         /// </summary>
@@ -97,14 +96,15 @@ namespace AB.UsersPass.Model
                     ugp_users users = new ugp_users();
                     users.users_displayname = item.passusers_name;
                     users.users_username = item.passusers_username;
-                    if(BaseModel.usersgroupsmodel.Users.CanAdd(users))
+                    if (BaseModel.usersgroupsmodel.Users.CanAdd(users))
                     {
                         BaseModel.usersgroupsmodel.Users.Add(users);
                         users_id = users.users_id;
                     }
                 }
 
-                if (users_id != -1) {
+                if (users_id != -1)
+                {
                     item.users_id = users_id;
                 }
             }
@@ -129,7 +129,7 @@ namespace AB.UsersPass.Model
             foreach (ugp_passusers item in items)
             {
                 ugp_users users = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == item.users_id);
-                if(users.users_displayname != item.passusers_name)
+                if (users.users_displayname != item.passusers_name)
                 {
                     users.users_displayname = item.passusers_name;
                     try
@@ -162,7 +162,7 @@ namespace AB.UsersPass.Model
 
             base.Remove(items);
         }
-                
+
         /// <summary>
         /// Check if PassUsers can be added
         /// </summary>
@@ -242,7 +242,7 @@ namespace AB.UsersPass.Model
                         errors = errors.Concat(new string[] { "User already inserted." }).ToArray();
                     }
                 }
-                
+
                 if (ret)
                 {
                     if (BaseModel.usersgroupsmodel.Users.List(r => r.users_username == item.passusers_username).Count() <= 0)
@@ -346,7 +346,7 @@ namespace AB.UsersPass.Model
                         errors = errors.Concat(new string[] { "Can not change username." }).ToArray();
                     }
                 }
-                
+
                 if (!ret)
                     break;
             }

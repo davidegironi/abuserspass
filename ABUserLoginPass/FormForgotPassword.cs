@@ -21,13 +21,13 @@ namespace AB.UserLogin
 
             this.userloginpass = userloginpass;
             this.username = username;
-            
+
             textBox_newpassword.PasswordChar = '*';
             textBox_repeatpassword.PasswordChar = '*';
 
             textBox_username.Text = username;
         }
-        
+
         private void FormForgotPassword_Load(object sender, EventArgs e)
         { }
 

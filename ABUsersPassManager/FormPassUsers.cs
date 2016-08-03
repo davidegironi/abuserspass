@@ -174,24 +174,19 @@ namespace AB.UsersPass.Manager
             return ABDataTableUtils.ToDataTable<VPassUsers>(vPassUsers);
         }
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
         {
             vPassUsersBindingSource.Filter = advancedDataGridView_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
         {
             vPassUsersBindingSource.Sort = advancedDataGridView_main.SortString;
+        }
+
+        private void button_filters_reload_Click(object sender, EventArgs e)
+        {
+            ReloadView();
         }
 
 
@@ -342,21 +337,11 @@ namespace AB.UsersPass.Manager
 
         #region tabExtra
 
-        /// <summary>
-        /// Filter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabExtra_main_FilterStringChanged(object sender, EventArgs e)
         {
             vPassUsersExtraBindingSource.Filter = advancedDataGridView_tabExtra_main.FilterString;
         }
 
-        /// <summary>
-        /// Sorter handler
-        /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void advancedDataGridView_tabExtra_main_SortStringChanged(object sender, EventArgs e)
         {
             vPassUsersExtraBindingSource.Sort = advancedDataGridView_tabExtra_main.SortString;
@@ -400,7 +385,6 @@ namespace AB.UsersPass.Manager
         }
 
         #endregion
-
 
     }
 }

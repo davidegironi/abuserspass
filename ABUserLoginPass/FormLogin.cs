@@ -24,7 +24,7 @@ namespace AB.UserLogin
             InitializeComponent();
 
             this.userloginpass = userloginpass;
-            
+
             DialogResult = DialogResult.Cancel;
 
             label_messages.Text = "";
@@ -113,7 +113,7 @@ namespace AB.UserLogin
         {
             new FormForgotPassword(userloginpass, textBox_username.Text).ShowDialog();
         }
-        
+
         private void textBox_username_KeyDown(object sender, KeyEventArgs e)
         {
             if (e.KeyCode == Keys.Enter)

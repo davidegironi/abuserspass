@@ -5,13 +5,13 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.Logger;
+using AB.UI.GHF;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Windows.Forms;
-using AB.UI.GHF;
-using AB.Logger;
 
 namespace AB.UsersPass.Manager
 {
@@ -41,7 +41,7 @@ namespace AB.UsersPass.Manager
                 displaySplashScreen = true,
                 isStackTracerEnabled = true,
                 isStackTracerSenderEnabled = true,
-                stackTracerSenderMail =  "support@aviobrain.com",
+                stackTracerSenderMail = "support@aviobrain.com",
                 stackTracerSenderURI = "http://aviobrain.com/services/stacktracer/stacktracerservice.php",
                 stackTracerSenderSignSeed = "cxWsjHqu79N8",
                 stackTracerSenderFrom = ConfigurationManager.AppSettings["stacktracerSenderFrom"],
@@ -56,7 +56,7 @@ namespace AB.UsersPass.Manager
                 isLoggerSQLEnabled = true,
                 loggerSQLConnectionString = ConfigurationManager.AppSettings["loggerSQLConnectionString"],
                 loggerSQLExpirationDays = ABLoggerSQL.DefaultExpirationDays,
-				loggerSQLRecordsExpiresOnRemove = true
+                loggerSQLRecordsExpiresOnRemove = true
             });
         public static IList<AB.Permissions.ABPermissionsClient.PermissionsSchema.Permission> GetPermissionsSchema()
         {

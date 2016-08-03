@@ -39,10 +39,10 @@
             System.Windows.Forms.Label passusersextra_valueLabel;
             System.Windows.Forms.Label passusersextra_datetimeLabel;
             System.Windows.Forms.Label passusers_emailLabel;
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormPassUsers));
             this.panel_filters = new System.Windows.Forms.Panel();
@@ -79,15 +79,16 @@
             this.panel_tabExtra_actions = new System.Windows.Forms.Panel();
             this.button_tabExtra_delete = new System.Windows.Forms.Button();
             this.panel_tabExtra_list = new System.Windows.Forms.Panel();
+            this.advancedDataGridView_tabExtra_main = new Zuby.ADGV.AdvancedDataGridView();
             this.vPassUsersExtraBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.panel_list = new System.Windows.Forms.Panel();
-            this.vPassUsersBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.advancedDataGridView_main = new Zuby.ADGV.AdvancedDataGridView();
+            this.vPassUsersBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.button_filters_reload = new System.Windows.Forms.Button();
             this.passusersidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.usernameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.nameDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.usersidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.advancedDataGridView_tabExtra_main = new Zuby.ADGV.AdvancedDataGridView();
             this.passusersextraidDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.keyDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.datetimeDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -101,6 +102,7 @@
             passusersextra_valueLabel = new System.Windows.Forms.Label();
             passusersextra_datetimeLabel = new System.Windows.Forms.Label();
             passusers_emailLabel = new System.Windows.Forms.Label();
+            this.panel_filters.SuspendLayout();
             this.tabControl_main.SuspendLayout();
             this.tabPage_tabHome.SuspendLayout();
             this.panel_tabHome_data.SuspendLayout();
@@ -112,11 +114,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.ugp_passusersextraBindingSource)).BeginInit();
             this.panel_tabExtra_actions.SuspendLayout();
             this.panel_tabExtra_list.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_tabExtra_main)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.vPassUsersExtraBindingSource)).BeginInit();
             this.panel_list.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.vPassUsersBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_tabExtra_main)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vPassUsersBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // passusers_idLabel
@@ -211,6 +213,7 @@
             // 
             // panel_filters
             // 
+            this.panel_filters.Controls.Add(this.button_filters_reload);
             this.panel_filters.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel_filters.Location = new System.Drawing.Point(0, 0);
             this.panel_filters.Name = "panel_filters";
@@ -540,6 +543,41 @@
             this.panel_tabExtra_list.Size = new System.Drawing.Size(392, 150);
             this.panel_tabExtra_list.TabIndex = 12;
             // 
+            // advancedDataGridView_tabExtra_main
+            // 
+            this.advancedDataGridView_tabExtra_main.AllowUserToAddRows = false;
+            this.advancedDataGridView_tabExtra_main.AllowUserToDeleteRows = false;
+            this.advancedDataGridView_tabExtra_main.AllowUserToResizeRows = false;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
+            this.advancedDataGridView_tabExtra_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.advancedDataGridView_tabExtra_main.AutoGenerateColumns = false;
+            this.advancedDataGridView_tabExtra_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.advancedDataGridView_tabExtra_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.passusersextraidDataGridViewTextBoxColumn,
+            this.keyDataGridViewTextBoxColumn,
+            this.datetimeDataGridViewTextBoxColumn});
+            this.advancedDataGridView_tabExtra_main.DataSource = this.vPassUsersExtraBindingSource;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.advancedDataGridView_tabExtra_main.DefaultCellStyle = dataGridViewCellStyle3;
+            this.advancedDataGridView_tabExtra_main.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.advancedDataGridView_tabExtra_main.FilterAndSortEnabled = true;
+            this.advancedDataGridView_tabExtra_main.Location = new System.Drawing.Point(0, 0);
+            this.advancedDataGridView_tabExtra_main.MultiSelect = false;
+            this.advancedDataGridView_tabExtra_main.Name = "advancedDataGridView_tabExtra_main";
+            this.advancedDataGridView_tabExtra_main.ReadOnly = true;
+            this.advancedDataGridView_tabExtra_main.RowHeadersVisible = false;
+            this.advancedDataGridView_tabExtra_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.advancedDataGridView_tabExtra_main.Size = new System.Drawing.Size(392, 150);
+            this.advancedDataGridView_tabExtra_main.TabIndex = 15;
+            this.advancedDataGridView_tabExtra_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_SortStringChanged);
+            this.advancedDataGridView_tabExtra_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_FilterStringChanged);
+            // 
             // vPassUsersExtraBindingSource
             // 
             this.vPassUsersExtraBindingSource.DataSource = typeof(AB.UsersPass.Manager.Objects.View.VPassUsersExtra);
@@ -552,10 +590,6 @@
             this.panel_list.Name = "panel_list";
             this.panel_list.Size = new System.Drawing.Size(334, 572);
             this.panel_list.TabIndex = 2;
-            // 
-            // vPassUsersBindingSource
-            // 
-            this.vPassUsersBindingSource.DataSource = typeof(AB.UsersPass.Manager.Objects.View.VPassUsers);
             // 
             // advancedDataGridView_main
             // 
@@ -593,10 +627,24 @@
             this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
             this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
+            // vPassUsersBindingSource
+            // 
+            this.vPassUsersBindingSource.DataSource = typeof(AB.UsersPass.Manager.Objects.View.VPassUsers);
+            // 
+            // button_filters_reload
+            // 
+            this.button_filters_reload.Location = new System.Drawing.Point(12, 11);
+            this.button_filters_reload.Name = "button_filters_reload";
+            this.button_filters_reload.Size = new System.Drawing.Size(75, 23);
+            this.button_filters_reload.TabIndex = 3;
+            this.button_filters_reload.Text = "Reload";
+            this.button_filters_reload.UseVisualStyleBackColor = true;
+            this.button_filters_reload.Click += new System.EventHandler(this.button_filters_reload_Click);
+            // 
             // passusersidDataGridViewTextBoxColumn
             // 
             this.passusersidDataGridViewTextBoxColumn.DataPropertyName = "passusers_id";
-            this.passusersidDataGridViewTextBoxColumn.HeaderText = "ID";
+            this.passusersidDataGridViewTextBoxColumn.HeaderText = "Id";
             this.passusersidDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.passusersidDataGridViewTextBoxColumn.Name = "passusersidDataGridViewTextBoxColumn";
             this.passusersidDataGridViewTextBoxColumn.ReadOnly = true;
@@ -633,45 +681,10 @@
             this.usersidDataGridViewTextBoxColumn.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
             this.usersidDataGridViewTextBoxColumn.Visible = false;
             // 
-            // advancedDataGridView_tabExtra_main
-            // 
-            this.advancedDataGridView_tabExtra_main.AllowUserToAddRows = false;
-            this.advancedDataGridView_tabExtra_main.AllowUserToDeleteRows = false;
-            this.advancedDataGridView_tabExtra_main.AllowUserToResizeRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(224)))), ((int)(((byte)(224)))), ((int)(((byte)(224)))));
-            this.advancedDataGridView_tabExtra_main.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.advancedDataGridView_tabExtra_main.AutoGenerateColumns = false;
-            this.advancedDataGridView_tabExtra_main.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.advancedDataGridView_tabExtra_main.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.passusersextraidDataGridViewTextBoxColumn,
-            this.keyDataGridViewTextBoxColumn,
-            this.datetimeDataGridViewTextBoxColumn});
-            this.advancedDataGridView_tabExtra_main.DataSource = this.vPassUsersExtraBindingSource;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.advancedDataGridView_tabExtra_main.DefaultCellStyle = dataGridViewCellStyle3;
-            this.advancedDataGridView_tabExtra_main.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.advancedDataGridView_tabExtra_main.FilterAndSortEnabled = true;
-            this.advancedDataGridView_tabExtra_main.Location = new System.Drawing.Point(0, 0);
-            this.advancedDataGridView_tabExtra_main.MultiSelect = false;
-            this.advancedDataGridView_tabExtra_main.Name = "advancedDataGridView_tabExtra_main";
-            this.advancedDataGridView_tabExtra_main.ReadOnly = true;
-            this.advancedDataGridView_tabExtra_main.RowHeadersVisible = false;
-            this.advancedDataGridView_tabExtra_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.advancedDataGridView_tabExtra_main.Size = new System.Drawing.Size(392, 150);
-            this.advancedDataGridView_tabExtra_main.TabIndex = 15;
-            this.advancedDataGridView_tabExtra_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_SortStringChanged);
-            this.advancedDataGridView_tabExtra_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_FilterStringChanged);
-            // 
             // passusersextraidDataGridViewTextBoxColumn
             // 
             this.passusersextraidDataGridViewTextBoxColumn.DataPropertyName = "passusersextra_id";
-            this.passusersextraidDataGridViewTextBoxColumn.HeaderText = "ID";
+            this.passusersextraidDataGridViewTextBoxColumn.HeaderText = "Id";
             this.passusersextraidDataGridViewTextBoxColumn.MinimumWidth = 22;
             this.passusersextraidDataGridViewTextBoxColumn.Name = "passusersextraidDataGridViewTextBoxColumn";
             this.passusersextraidDataGridViewTextBoxColumn.ReadOnly = true;
@@ -714,6 +727,7 @@
             this.Name = "FormPassUsers";
             this.Text = "Pass Users";
             this.Load += new System.EventHandler(this.FormPassUsers_Load);
+            this.panel_filters.ResumeLayout(false);
             this.tabControl_main.ResumeLayout(false);
             this.tabPage_tabHome.ResumeLayout(false);
             this.panel_tabHome_data.ResumeLayout(false);
@@ -727,11 +741,11 @@
             ((System.ComponentModel.ISupportInitialize)(this.ugp_passusersextraBindingSource)).EndInit();
             this.panel_tabExtra_actions.ResumeLayout(false);
             this.panel_tabExtra_list.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_tabExtra_main)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.vPassUsersExtraBindingSource)).EndInit();
             this.panel_list.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.vPassUsersBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_main)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.advancedDataGridView_tabExtra_main)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.vPassUsersBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -776,13 +790,14 @@
         private System.Windows.Forms.TextBox passusers_emailTextBox;
         private System.Windows.Forms.CheckBox passusers_enabledCheckBox;
         private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_main;
+        private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_tabExtra_main;
+        private System.Windows.Forms.Button button_filters_reload;
+        private System.Windows.Forms.DataGridViewTextBoxColumn passusersextraidDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn keyDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn datetimeDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn passusersidDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn usernameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn nameDataGridViewTextBoxColumn;
         private System.Windows.Forms.DataGridViewTextBoxColumn usersidDataGridViewTextBoxColumn;
-        private Zuby.ADGV.AdvancedDataGridView advancedDataGridView_tabExtra_main;
-        private System.Windows.Forms.DataGridViewTextBoxColumn passusersextraidDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn keyDataGridViewTextBoxColumn;
-        private System.Windows.Forms.DataGridViewTextBoxColumn datetimeDataGridViewTextBoxColumn;
     }
 }

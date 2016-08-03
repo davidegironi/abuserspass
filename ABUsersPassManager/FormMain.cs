@@ -5,9 +5,8 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.IO;
 using AB.UI.GHF;
+using System;
 
 namespace AB.UsersPass.Manager
 {
@@ -47,7 +46,7 @@ namespace AB.UsersPass.Manager
         {
             DisplayAbout();
         }
-        
+
         private void passUsersToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ShowForm(this, typeof(FormPassUsers));

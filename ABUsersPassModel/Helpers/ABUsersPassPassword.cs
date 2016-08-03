@@ -6,8 +6,8 @@
 #endregion
 
 using System;
-using System.Linq;
 using System.Globalization;
+using System.Linq;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -25,7 +25,7 @@ namespace AB.UsersPass.Model.Helpers
         /// Salt value size
         /// </summary>
         private const int SaltValueSize = 4;
-        
+
         /// <summary>
         /// Check if a password has valid format
         /// </summary>
@@ -132,7 +132,7 @@ namespace AB.UsersPass.Model.Helpers
             string hashedPassword = HashPassword(password, saltValue, hashAlgorithm);
             if (storedPassword.Equals(hashedPassword, StringComparison.Ordinal))
                 return true;
-            
+
             return false;
         }
 
@@ -146,7 +146,7 @@ namespace AB.UsersPass.Model.Helpers
         {
             return VerifyHashedPassword(password, storedPassword, HashAlgorithm.Create(HashingAlgorithm));
         }
-        
+
         /// <summary>
         /// Hash a password
         /// </summary>
@@ -162,7 +162,7 @@ namespace AB.UsersPass.Model.Helpers
             {
                 byte[] binarySaltValue = new byte[SaltValueSize];
                 for (int i = 0; i < SaltValueSize; i++)
-                    binarySaltValue[i] = byte.Parse(saltValue.Substring(i*2, 2), System.Globalization.NumberStyles.HexNumber, CultureInfo.InvariantCulture.NumberFormat);
+                    binarySaltValue[i] = byte.Parse(saltValue.Substring(i * 2, 2), System.Globalization.NumberStyles.HexNumber, CultureInfo.InvariantCulture.NumberFormat);
 
                 byte[] valueToHash = new byte[SaltValueSize + unicodeEncoding.GetByteCount(password)];
                 byte[] binaryPassword = unicodeEncoding.GetBytes(password);
@@ -177,7 +177,7 @@ namespace AB.UsersPass.Model.Helpers
                 string hashedPassword = saltValue;
                 foreach (byte hexdigit in hashValue)
                     hashedPassword += hexdigit.ToString("X2", CultureInfo.InvariantCulture.NumberFormat);
-                
+
                 return hashedPassword;
             }
 

@@ -5,13 +5,10 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using AB.Data.Model;
 using AB.UsersGroups.Model;
 using AB.UsersPass.Model.Entity;
+using System;
 
 namespace AB.UsersPass.Model
 {
@@ -23,7 +20,7 @@ namespace AB.UsersPass.Model
         // Repositories
         public PassUsersRepository PassUsers { get; private set; }
         public PassUsersExtraRepository PassUsersExtra { get; private set; }
-                
+
         /// <summary>
         /// Initialize UsersPassModel Model
         /// </summary>
