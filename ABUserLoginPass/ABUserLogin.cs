@@ -5,7 +5,6 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
 using System.Windows.Forms;
 
 namespace AB.UserLogin
@@ -53,8 +52,10 @@ namespace AB.UserLogin
             }
         }
 
-        public void Login()
+        public void Login(ref string[] errors, params object[] values)
         {
+            errors = new string[] { };
+
             FormLogin formLogin = new FormLogin(userloginpass);
             DialogResult formLoginResult = formLogin.ShowDialog();
 
@@ -90,7 +91,7 @@ namespace AB.UserLogin
                 MessageBox.Show("User not logged in.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        
+
         public bool IsPermissionsEnabled
         {
             get { return true; }

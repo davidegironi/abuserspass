@@ -21,6 +21,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass.TestConsole
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass.Debug", "ABUserLoginPass.Debug\ABUserLoginPass.Debug.csproj", "{DB8A4455-B2F8-4191-9EE5-BEC82366537D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPassAPI", "ABUserLoginPassAPI\ABUserLoginPassAPI.csproj", "{56FA053D-B3CF-41A7-A938-1415136340D5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPassAPI.Debug", "ABUserLoginPassAPI.Debug\ABUserLoginPassAPI.Debug.csproj", "{6148487D-87F8-467B-88B2-02755017B6DC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -63,6 +67,14 @@ Global
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{56FA053D-B3CF-41A7-A938-1415136340D5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{56FA053D-B3CF-41A7-A938-1415136340D5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{56FA053D-B3CF-41A7-A938-1415136340D5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{56FA053D-B3CF-41A7-A938-1415136340D5}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6148487D-87F8-467B-88B2-02755017B6DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6148487D-87F8-467B-88B2-02755017B6DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6148487D-87F8-467B-88B2-02755017B6DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6148487D-87F8-467B-88B2-02755017B6DC}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

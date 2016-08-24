@@ -5,14 +5,11 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
-using System;
-using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Text;
-using AB.UserLogin;
 using AB.UsersPass.Model;
 using AB.UsersPass.Model.Entity;
+using System;
+using System.Configuration;
+using System.Linq;
 
 namespace AB.UserLogin.Test
 {
@@ -44,8 +41,9 @@ namespace AB.UserLogin.Test
             Console.WriteLine("Username:    " + passusers_username);
             Console.WriteLine("Password:    " + plainpassword);
 
-            userLogin.Login();
-            
+            string[] errors = new string[] { };
+            userLogin.Login(ref errors, null);
+
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
 
@@ -60,7 +58,7 @@ namespace AB.UserLogin.Test
             userLogin.ShowUserInfoForm();
 
             Console.ReadKey();
-            
+
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
 
