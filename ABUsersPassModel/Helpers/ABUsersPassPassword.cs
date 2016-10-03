@@ -71,7 +71,6 @@ namespace AB.UsersPass.Model.Helpers
             }
 
             return ret;
-
         }
 
         /// <summary>

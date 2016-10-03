@@ -62,7 +62,6 @@ namespace AB.UserLogin
                     Close();
                 }
             }
-
         }
 
     }

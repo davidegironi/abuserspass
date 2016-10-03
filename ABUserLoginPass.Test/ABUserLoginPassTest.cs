@@ -1,7 +1,8 @@
-﻿using System;
-using System.Configuration;
+﻿using AB.UsersGroups.Model;
 using AB.UsersPass.Model;
 using NUnit.Framework;
+using System;
+using System.Configuration;
 
 namespace AB.UserLogin.Test
 {
@@ -9,12 +10,14 @@ namespace AB.UserLogin.Test
     public partial class ABUserLoginPassTest
     {
         ABUsersPassModel userspassmodel = null;
+        ABUsersGroupsModel usersgroupsmodel = null;
         ABUserLoginPass userloginpass = null;
 
         public ABUserLoginPassTest()
         {
-            userloginpass = new ABUserLoginPass(ConfigurationManager.AppSettings["userLoginArgs1"]);
+            userloginpass = new ABUserLoginPass(ConfigurationManager.AppSettings["userLoginArgs1"], ConfigurationManager.AppSettings["userLoginArgs2"]);
             userspassmodel = new ABUsersPassModel(true);
+            usersgroupsmodel = new ABUsersGroupsModel(true);
         }
 
         private string GetRandomString(int length)

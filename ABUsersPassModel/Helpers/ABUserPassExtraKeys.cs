@@ -19,5 +19,29 @@ namespace AB.UsersPass.Model.Helpers
         public const int NumWrongLoginPurgeDays = +1; //never expire
         public const string LastLoginInfoKey = "LLIK";
         public const int LastLoginInfoPurgeDays = +1; //never expire
+        public const string ChangePasswordKey = "CNGP";
+        public const string AddUserKey = "USRA";
+        public const int AddUserPurgeDays = -3;
+        public const string AddUserConfirmKey = "USRC";
+        public const string AddUserConfirmWaitKey = "USRW";
+        public const int AddUserConfirmWaitPurgeDays = -3;
+        public const string RemoveUserKey = "USRR";
+        public const int RemoveUserPurgeDays = -3;
+
+        public struct AddUser
+        {
+            public string username;
+            public string email;
+            public string passhash;
+            public string name;
+
+            public AddUser(string username, string email, string passhash, string name)
+            {
+                this.username = username;
+                this.email = email;
+                this.passhash = passhash;
+                this.name = name;
+            }
+        }
     }
 }

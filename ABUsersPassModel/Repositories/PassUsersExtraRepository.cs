@@ -119,7 +119,7 @@ namespace AB.UsersPass.Model
         /// <param name="passusers_id"></param>
         public void UpdateChangePasswordAtFirstLogin(int passusers_id)
         {
-            BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).ToArray());
+            Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.ChangePasswordAtFirstLoginKey).ToArray());
 
             ugp_passusersextra passusersextra = new ugp_passusersextra();
             passusersextra.passusers_id = passusers_id;
@@ -136,8 +136,8 @@ namespace AB.UsersPass.Model
         /// <param name="passusers_id"></param>
         public void UpdateRequestNewPassword(int passusers_id)
         {
-            BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordKey).ToArray());
-            BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey).ToArray());
+            Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordKey).ToArray());
+            Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey).ToArray());
 
             ugp_passusersextra passusersextra = new ugp_passusersextra();
             passusersextra.passusers_id = passusers_id;
@@ -154,8 +154,8 @@ namespace AB.UsersPass.Model
         /// <param name="passusers_id"></param>
         public void UpdateRequestNewPasswordToken(int passusers_id)
         {
-            BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordKey).ToArray());
-            BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey).ToArray());
+            Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordKey).ToArray());
+            Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.RequestNewPasswordTokenKey).ToArray());
 
             ugp_passusersextra passusersextra = new ugp_passusersextra();
             passusersextra.passusers_id = passusers_id;
@@ -177,7 +177,7 @@ namespace AB.UsersPass.Model
             {
                 int v = Int16.Parse(value);
 
-                BaseModel.PassUsersExtra.Remove(BaseModel.PassUsersExtra.List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.NumWrongLoginKey).ToArray());
+                Remove(List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.NumWrongLoginKey).ToArray());
 
                 ugp_passusersextra passusersextra = new ugp_passusersextra();
                 passusersextra.passusers_id = passusers_id;
@@ -188,6 +188,19 @@ namespace AB.UsersPass.Model
                 Add(passusersextra);
             }
             catch { }
+        }
+
+        /// <summary>
+        /// Update the add user confirm to wait status
+        /// </summary>
+        /// <param name="passusers_id"></param>
+        public void UpdateAddUserConfirmToWait(int passusers_id)
+        {
+            foreach (ugp_passusersextra passusersextra in List(r => r.passusers_id == passusers_id && r.passusersextra_key == ABUserPassExtraKeys.AddUserConfirmKey))
+            {
+                passusersextra.passusersextra_key = ABUserPassExtraKeys.AddUserConfirmWaitKey;
+                Update(passusersextra);
+            }
         }
 
         /// <summary>

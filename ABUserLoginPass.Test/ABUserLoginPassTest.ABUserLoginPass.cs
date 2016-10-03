@@ -1,7 +1,7 @@
-﻿using System;
+﻿using AB.UsersGroups.Model.Entity;
 using AB.UsersPass.Model.Entity;
-using AB.UsersPass.Model.Helpers;
 using NUnit.Framework;
+using System;
 
 namespace AB.UserLogin.Test
 {
@@ -47,7 +47,7 @@ namespace AB.UserLogin.Test
 
             passusers.passusers_enabled = false;
             userspassmodel.PassUsers.Update(passusers);
-            
+
             Assert.IsFalse(userloginpass.IsUserEnabled(passusers.passusers_username));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
@@ -210,7 +210,7 @@ namespace AB.UserLogin.Test
             userloginpass.Login(passusers.passusers_username, plainpassword);
 
             Assert.That(userloginpass.GetLastLoginInfo(passusers.passusers_username), Is.Not.Null.Or.Empty);
-            
+
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
 
@@ -419,7 +419,7 @@ namespace AB.UserLogin.Test
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
-        
+
         [Test]
         public void ChangePasswordFromRequest1()
         {
@@ -453,7 +453,72 @@ namespace AB.UserLogin.Test
             Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword2));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
-        
+        }
+
+        [Test]
+        public void GetMainUserId1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.That(userloginpass.GetMainUserId(passusers_username), Is.Not.EqualTo(null));
+
+            ugp_users users = usersgroupsmodel.Users.FirstOrDefault(r => r.users_username == passusers_username);
+            Assert.That(userloginpass.GetMainUserId(passusers_username), Is.EqualTo(users.users_id));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void AddUser1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            Assert.That(userloginpass.GetMainUserId(passusers_username), Is.EqualTo(null));
+
+            Nullable<int> passusers_id = userloginpass.AddUser(passusers_username, "test@test.com", passusers_name, passusers_passhash, true);
+            Assert.That(passusers_id, Is.Not.EqualTo(null));
+
+            ugp_passusers passusers = userspassmodel.PassUsers.FirstOrDefault(r => r.passusers_username == passusers_username);
+            Assert.That(passusers_id, Is.EqualTo(passusers.passusers_id));
+
+            Assert.That(userloginpass.GetUserId(passusers_username), Is.EqualTo(userloginpass.GetMainUserId(passusers_username)));
+            Assert.False(userloginpass.IsUserEnabled(passusers_username));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
+        }
+
+        [Test]
+        public void RemoveUser1()
+        {
+            string passusers_username = GetRandomString(8);
+            string passusers_name = GetRandomString(8);
+            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+
+            ugp_passusers passusers = new ugp_passusers();
+            passusers.passusers_username = passusers_username;
+            passusers.passusers_email = "test@test.com";
+            passusers.passusers_name = passusers_name;
+            passusers.passusers_enabled = true;
+            passusers.passusers_passhash = passusers_passhash;
+            userspassmodel.PassUsers.Add(passusers);
+
+            Assert.True(userloginpass.RemoveUser(passusers_username));
+
+            Assert.True(userspassmodel.PassUsersExtra.Any(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == "USRR"));
+
+            userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
 
     }

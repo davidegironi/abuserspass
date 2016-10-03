@@ -38,6 +38,43 @@ namespace AB.UserLogin
             protected set;
         }
 
+        public bool CanLogin
+        {
+            get
+            {
+                return true;
+            }
+        }
+
+        public bool Login(string request, ref string[] errors)
+        {
+            bool ret = false;
+
+            errors = new string[] { };
+
+            FormLogin formLogin = new FormLogin(userloginpass);
+            DialogResult formLoginResult = formLogin.ShowDialog();
+
+            if (formLoginResult == DialogResult.OK)
+            {
+                Id = formLogin.id;
+                Username = formLogin.username;
+                Displayname = formLogin.displayname;
+                LogUsername = formLogin.logUsername;
+                IsLogin = true;
+
+                ret = true;
+            }
+            else
+            {
+                LogoutUser();
+            }
+
+            formLogin.Dispose();
+
+            return ret;
+        }
+
         public bool IsLogin
         {
             get;
@@ -52,32 +89,65 @@ namespace AB.UserLogin
             }
         }
 
-        public void Login(ref string[] errors, params object[] values)
+        public bool Logout()
         {
-            errors = new string[] { };
-
-            FormLogin formLogin = new FormLogin(userloginpass);
-            DialogResult formLoginResult = formLogin.ShowDialog();
-
-            if (formLoginResult == DialogResult.OK)
-            {
-                Id = formLogin.id;
-                Username = formLogin.username;
-                Displayname = formLogin.displayname;
-                LogUsername = formLogin.logUsername;
-                IsLogin = true;
-            }
-            else
-            {
-                LogoutUser();
-            }
-
-            formLogin.Dispose();
+            return LogoutUser();
         }
 
-        public void Logout()
+        public bool IsLogout
         {
-            LogoutUser();
+            get
+            {
+                return !IsLogin;
+            }
+        }
+
+        public bool CanSignUp
+        {
+            get { return false; }
+        }
+
+        public bool SignUp(string request, ref string[] messages, ref string[] errors)
+        {
+            messages = new string[] { };
+            errors = new string[] { };
+            return false;
+        }
+
+        public bool CanSignOut
+        {
+            get { return false; }
+        }
+
+        public bool SignOut(string request, ref string[] messages, ref string[] errors)
+        {
+            messages = new string[] { };
+            errors = new string[] { };
+            return false;
+        }
+
+        public bool CanChangeParameter(string request)
+        {
+            return false;
+        }
+
+        public bool ChangeParameter(string request, ref string[] messages, ref string[] errors)
+        {
+            messages = new string[] { };
+            errors = new string[] { };
+            return false;
+        }
+
+        public bool CanRestoreParameter(string request)
+        {
+            return false;
+        }
+
+        public bool RestoreParameter(string request, ref string[] messages, ref string[] errors)
+        {
+            messages = new string[] { };
+            errors = new string[] { };
+            return false;
         }
 
         public void ShowUserInfoForm()
@@ -99,7 +169,14 @@ namespace AB.UserLogin
 
         #endregion
 
+        /// <summary>
+        /// Connection string
+        /// </summary>
         private string _connectionString = "";
+
+        /// <summary>
+        /// User login pass helper
+        /// </summary>
         private ABUserLoginPass userloginpass = null;
 
         /// <summary>
@@ -111,16 +188,22 @@ namespace AB.UserLogin
             LogoutUser();
 
             this._connectionString = args[0].ToString();
-            userloginpass = new ABUserLoginPass(this._connectionString);
+            userloginpass = new ABUserLoginPass(this._connectionString, null);
         }
 
-        private void LogoutUser()
+        /// <summary>
+        /// Perform a logout
+        /// </summary>
+        /// <returns></returns>
+        private bool LogoutUser()
         {
             Id = -1;
             Username = null;
             Displayname = null;
             LogUsername = null;
             IsLogin = false;
+
+            return true;
         }
     }
 

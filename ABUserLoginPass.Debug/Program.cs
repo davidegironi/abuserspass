@@ -42,7 +42,7 @@ namespace AB.UserLogin.Test
             Console.WriteLine("Password:    " + plainpassword);
 
             string[] errors = new string[] { };
-            userLogin.Login(ref errors, null);
+            userLogin.Login(null, ref errors);
 
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);

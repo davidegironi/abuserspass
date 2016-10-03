@@ -5,12 +5,14 @@
 // Please refer to LICENSE file for licensing information.
 #endregion
 
+using AB.UsersPass.Model.Helpers;
 using System;
-using System.Linq;
 using System.Data;
 using System.Data.SqlClient;
+using System.Linq;
 using System.Net;
-using AB.UsersPass.Model.Helpers;
+using System.Net.Mail;
+using System.Text.RegularExpressions;
 
 namespace AB.UserLogin
 {
@@ -20,20 +22,28 @@ namespace AB.UserLogin
         /// private SqlConnection used by the instance
         /// </summary>
         private SqlConnection _sqlConnection = new SqlConnection();
-        
+
+        /// <summary>
+        /// private SqlConnection for main user used by the instance
+        /// </summary>
+        private SqlConnection _sqlConnectionUGP = new SqlConnection();
+
         /// <summary>
         /// Build a UserLogin Pass
         /// </summary>
         public ABUserLoginPass()
         {
         }
-        public ABUserLoginPass(SqlConnection sqlConnection)
+        public ABUserLoginPass(SqlConnection sqlConnection, SqlConnection sqlConnectionUGP)
         {
             _sqlConnection = sqlConnection;
+            _sqlConnectionUGP = sqlConnectionUGP;
         }
-        public ABUserLoginPass(string sqlConnectionString)
+        public ABUserLoginPass(string sqlConnectionString, string sqlConnectionUGPString)
         {
             _sqlConnection.ConnectionString = sqlConnectionString;
+            if (!String.IsNullOrEmpty(sqlConnectionUGPString))
+                _sqlConnectionUGP.ConnectionString = sqlConnectionUGPString;
         }
 
         /// <summary>
@@ -61,8 +71,6 @@ namespace AB.UserLogin
             public int numWrongLogin;
             public string lastLoginInfo;
             public bool changePasswordAtFirstLogin;
-            public bool requestNewPassword;
-            public string requestNewPasswordToken;
         }
 
         /// <summary>
@@ -113,6 +121,192 @@ namespace AB.UserLogin
         public bool Login(string username, string password)
         {
             return Login(_sqlConnection, username, password);
+        }
+
+        /// <summary>
+        /// SignUp a new account
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="sqlConnectionUGP"></param>
+        /// <param name="username"></param>
+        /// <param name="email"></param>
+        /// <param name="name"></param>
+        /// <param name="password"></param>
+        /// <param name="passwordRepeat"></param>
+        /// <param name="confirmToken"></param>
+        /// <param name="confimrequest"></param>
+        /// <param name="errors"></param>
+        /// <returns></returns>
+        public static bool SignUp(SqlConnection sqlConnection, SqlConnection sqlConnectionUGP, string username, string email, string name, string password, string passwordRepeat, string confirmToken, bool confimrequest, ref string[] errors)
+        {
+            bool ret = true;
+            errors = new string[] { };
+
+            if (String.IsNullOrEmpty(confirmToken))
+            {
+                string[] errorst = new string[] { };
+                if (!ABUsersPassPassword.IsPasswordValid(password, passwordRepeat, ref errorst))
+                {
+                    ret = false;
+                    if (errorst != null && errorst.Count() > 0)
+                        errors = errors.Concat(errorst).ToArray();
+                    else
+                        errors = errors.Concat(new string[] { "Invalid user password." }).ToArray();
+                }
+
+                if (!ret)
+                    return ret;
+
+                string passhash = ABUsersPassPassword.HashPassword(password);
+
+                try
+                {
+                    if (!Regex.Match(username, @"^[a-zA-Z0-9_\.'-]*$", RegexOptions.IgnoreCase).Success
+                        ||
+                        (username.Length < 1 || username.Length > 64)
+                    )
+                    {
+                        ret = false;
+                        errors = errors.Concat(new string[] { "Username may contain letters (a-z, A-Z), numbers (0-9), dashes (-), underscores (_) and periods (.). It should be 1 to 64 lenght." }).ToArray();
+                    }
+                }
+                catch
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "Username could not be empty." }).ToArray();
+                }
+
+                if (!String.IsNullOrEmpty(email))
+                {
+                    try
+                    {
+                        MailAddress m = new MailAddress(email);
+                    }
+                    catch
+                    {
+                        ret = false;
+                        errors = errors.Concat(new string[] { "Invalid Email." }).ToArray();
+                    }
+                }
+                else
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "Email could not be empty." }).ToArray();
+                }
+
+                try
+                {
+                    if (name.Length < 1 || name.Length > 256)
+                    {
+                        ret = false;
+                        errors = errors.Concat(new string[] { "Name could not be empty." }).ToArray();
+                    }
+                }
+                catch
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "Name could not be empty." }).ToArray();
+                }
+
+                if (String.IsNullOrEmpty(passhash))
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "Password hash could not be empty." }).ToArray();
+                }
+
+                if (!ret)
+                    return ret;
+
+                if (UserExists(sqlConnection, username))
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "User already inserted." }).ToArray();
+                }
+                if (!ret)
+                    return ret;
+
+                if (GetMainUserId(sqlConnectionUGP, username) != null)
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "User already inserted." }).ToArray();
+                }
+                if (!ret)
+                    return ret;
+
+                if (AddUser(sqlConnection, sqlConnectionUGP, username, email, name, passhash, confimrequest) == null)
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "Error adding the user." }).ToArray();
+                }
+            }
+            else
+            {
+                int passusers_id = GetId(sqlConnection, username);
+                if (passusers_id != -1)
+                {
+                    string signUpConfirmToken = LoadSignUpConfirmToken(sqlConnection, passusers_id);
+                    if (!String.IsNullOrEmpty(signUpConfirmToken) && signUpConfirmToken == confirmToken)
+                    {
+                        if (!SetEnabledUser(sqlConnection, username, true))
+                        {
+                            ret = false;
+                            errors = errors.Concat(new string[] { "Errors happened enabling user." }).ToArray();
+                        }
+                    }
+                    else
+                    {
+                        ret = false;
+                        errors = errors.Concat(new string[] { "Token does not match." }).ToArray();
+                    }
+                }
+                else
+                {
+                    ret = false;
+                    errors = errors.Concat(new string[] { "User does not exists." }).ToArray();
+                }
+            }
+
+            return ret;
+        }
+        public bool SignUp(string username, string email, string name, string password, string passwordRepeat, string confirmToken, bool confimrequest, ref string[] errors)
+        {
+            return SignUp(_sqlConnection, _sqlConnectionUGP, username, email, name, password, passwordRepeat, confirmToken, confimrequest, ref errors);
+        }
+
+        /// <summary>
+        /// Remove an existing account
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="username"></param>
+        /// <param name="errors"></param>
+        /// <returns></returns>
+        public static bool SignOut(SqlConnection sqlConnection, string username, ref string[] errors)
+        {
+            bool ret = true;
+            errors = new string[] { };
+
+            int passusers_id = GetId(sqlConnection, username);
+
+            if (passusers_id == -1)
+            {
+                ret = false;
+                errors = errors.Concat(new string[] { "User does not esists." }).ToArray();
+            }
+
+            if (!ret)
+                return ret;
+
+            if (!RemoveUser(sqlConnection, username))
+            {
+                ret = false;
+                errors = errors.Concat(new string[] { "Error adding the remove user request." }).ToArray();
+            }
+
+            return ret;
+        }
+        public bool SignOut(string username, ref string[] errors)
+        {
+            return SignOut(_sqlConnection, username, ref errors);
         }
 
         /// <summary>
@@ -208,6 +402,7 @@ namespace AB.UserLogin
         {
             bool ret = false;
             errors = new string[] { };
+
             Nullable<PassUser> passuser = LoadPassUser(sqlConnection, username);
             if (passuser != null)
             {
@@ -217,7 +412,8 @@ namespace AB.UserLogin
                     errors = errors.Concat(new string[] { "User is disabled." }).ToArray();
                 }
 
-                if (((PassUser)passuser).requestNewPasswordToken == requestToken)
+                string requestNewPasswordToken = LoadRequestNewPasswordToken(sqlConnection, ((PassUser)passuser).id);
+                if (requestNewPasswordToken == requestToken)
                 {
                     if (ABUsersPassPassword.IsPasswordValid(newPassword, newPasswordRepeat, ref errors))
                     {
@@ -253,7 +449,7 @@ namespace AB.UserLogin
         {
             return ChangePasswordFromRequest(_sqlConnection, username, requestToken, newPassword, newPasswordRepeat, ref errors);
         }
-        
+
         /// <summary>
         /// Check a username exists
         /// </summary>
@@ -273,6 +469,51 @@ namespace AB.UserLogin
         public bool UserExists(string username)
         {
             return UserExists(_sqlConnection, username);
+        }
+
+        /// <summary>
+        /// Get user id from the main user table
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="username"></param>
+        /// <returns></returns>
+        public static Nullable<int> GetMainUserId(SqlConnection sqlConnectionUGP, string username)
+        {
+            Nullable<int> ret = null;
+
+            if (!OpenSQLConnection(sqlConnectionUGP))
+                return ret;
+
+            try
+            {
+                SqlCommand sql_cm1 = null;
+                SqlDataReader sql_rd1 = null;
+
+                sql_cm1 = new SqlCommand();
+                sql_cm1.Connection = sqlConnectionUGP;
+                sql_cm1.CommandType = CommandType.Text;
+                sql_cm1.CommandText = @"SELECT users_id FROM ugp_users WHERE users_username = @users_username";
+                sql_cm1.Parameters.Add("@users_username", SqlDbType.VarChar, 64).Value = username;
+                sql_rd1 = sql_cm1.ExecuteReader();
+                if (sql_rd1.Read())
+                {
+                    ret = sql_rd1.GetInt32(0);
+                }
+                sql_rd1.Close();
+
+                sql_rd1.Dispose();
+                sql_cm1.Dispose();
+            }
+            catch
+            {
+                sqlConnectionUGP.Close();
+            }
+
+            return ret;
+        }
+        public Nullable<int> GetMainUserId(string username)
+        {
+            return GetMainUserId(_sqlConnectionUGP, username);
         }
 
         /// <summary>
@@ -473,11 +714,10 @@ namespace AB.UserLogin
         public static bool GetRequestNewPassword(SqlConnection sqlConnection, string username)
         {
             bool ret = false;
-            Nullable<PassUser> passuser = LoadPassUser(sqlConnection, username);
-            if (passuser != null)
-            {
-                ret = ((PassUser)passuser).requestNewPassword;
-            }
+
+            int passusers_id = GetId(sqlConnection, username);
+            ret = LoadRequestNewPassword(sqlConnection, passusers_id);
+
             return ret;
         }
         public bool GetRequestNewPassword(string username)
@@ -494,11 +734,10 @@ namespace AB.UserLogin
         public static string GetRequestNewPasswordToken(SqlConnection sqlConnection, string username)
         {
             string ret = "";
-            Nullable<PassUser> passuser = LoadPassUser(sqlConnection, username);
-            if (passuser != null)
-            {
-                ret = ((PassUser)passuser).requestNewPasswordToken;
-            }
+
+            int passusers_id = GetId(sqlConnection, username);
+            ret = LoadRequestNewPasswordToken(sqlConnection, passusers_id);
+
             return ret;
         }
         public string GetRequestNewPasswordToken(string username)
@@ -638,7 +877,7 @@ INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextr
         /// <param name="sqlConnection"></param>
         /// <param name="username"></param>
         private static bool ResetChangePasswordAtFirstLogin(SqlConnection sqlConnection, string username)
-        {        
+        {
             bool ret = false;
 
             Nullable<PassUser> passuser = LoadPassUser(sqlConnection, username);
@@ -719,7 +958,7 @@ INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextr
         /// <param name="sqlConnection"></param>
         /// <param name="username"></param>
         private static bool ResetRequestNewPasswordToken(SqlConnection sqlConnection, string username)
-        {        
+        {
             bool ret = false;
 
             Nullable<PassUser> passuser = LoadPassUser(sqlConnection, username);
@@ -752,7 +991,7 @@ INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextr
         {
             return ResetRequestNewPasswordToken(_sqlConnection, username);
         }
-        
+
         /// <summary>
         /// Set a user password
         /// </summary>
@@ -889,7 +1128,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         {
             return SetRequestNewPassword(_sqlConnection, username);
         }
-        
+
         /// <summary>
         /// Load a pass user
         /// </summary>
@@ -932,8 +1171,6 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
                     passuser.numWrongLogin = -1;
                     passuser.lastLoginInfo = null;
                     passuser.changePasswordAtFirstLogin = false;
-                    passuser.requestNewPassword = false;
-                    passuser.requestNewPasswordToken = null;
                 }
                 sql_rd1.Close();
 
@@ -942,8 +1179,6 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
                     passuser.numWrongLogin = LoadNumWrongLogin(sqlConnection, passusers_id);
                     passuser.lastLoginInfo = LoadLastLoginInfo(sqlConnection, passusers_id);
                     passuser.changePasswordAtFirstLogin = LoadChangePasswordAtFirstLogin(sqlConnection, passusers_id);
-                    passuser.requestNewPassword = LoadRequestNewPassword(sqlConnection, passusers_id);
-                    passuser.requestNewPasswordToken = LoadRequestNewPasswordToken(sqlConnection, passusers_id);
                 }
 
                 sql_rd1.Dispose();
@@ -1192,6 +1427,194 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         private string LoadRequestNewPasswordToken(int passusers_id)
         {
             return LoadRequestNewPasswordToken(passusers_id);
+        }
+
+        /// <summary>
+        /// Load sign up confirm token
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="passusers_id"></param>
+        /// <returns></returns>
+        private static string LoadSignUpConfirmToken(SqlConnection sqlConnection, int passusers_id)
+        {
+            string ret = "";
+
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+
+            try
+            {
+                SqlCommand sql_cm1 = null;
+                SqlDataReader sql_rd1 = null;
+
+                sql_cm1 = new SqlCommand();
+                sql_cm1.Connection = sqlConnection;
+                sql_cm1.CommandType = CommandType.Text;
+                sql_cm1.CommandText = @"
+SELECT passusersextra_value FROM ugp_passusersextra WHERE passusers_id = @passusers_id AND passusersextra_key = @passusersextra_key OR passusersextra_key = @passusersextra_key2;
+DELETE FROM ugp_passusersextra WHERE passusers_id = @passusers_id AND passusersextra_key = @passusersextra_key OR passusersextra_key = @passusersextra_key2";
+                sql_cm1.Parameters.Add("@passusers_id", SqlDbType.Int).Value = passusers_id;
+                sql_cm1.Parameters.Add("@passusersextra_key", SqlDbType.Char, 4).Value = ABUserPassExtraKeys.AddUserConfirmWaitKey;
+                sql_cm1.Parameters.Add("@passusersextra_key2", SqlDbType.Char, 4).Value = ABUserPassExtraKeys.AddUserConfirmKey;
+                sql_rd1 = sql_cm1.ExecuteReader();
+                if (sql_rd1.Read())
+                {
+                    ret = sql_rd1.GetString(0);
+                }
+                sql_rd1.Close();
+
+                sql_rd1.Dispose();
+                sql_cm1.Dispose();
+            }
+            catch
+            {
+                sqlConnection.Close();
+            }
+
+            return ret;
+        }
+        private string LoadSignUpConfirmToken(int passusers_id)
+        {
+            return LoadSignUpConfirmToken(passusers_id);
+        }
+
+        /// <summary>
+        /// Add a new user
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="sqlConnectionUGP"></param>
+        /// <param name="username"></param>
+        /// <param name="email"></param>
+        /// <param name="name"></param>
+        /// <param name="passhash"></param>
+        /// <param name="confimrequest"></param>
+        /// <returns></returns>
+        public static Nullable<int> AddUser(SqlConnection sqlConnection, SqlConnection sqlConnectionUGP, string username, string email, string name, string passhash, bool confimrequest)
+        {
+            Nullable<int> ret = null;
+
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+            if (!OpenSQLConnection(sqlConnectionUGP))
+                return ret;
+
+            try
+            {
+                SqlCommand sql_cm1 = null;
+
+                Nullable<int> users_id = GetMainUserId(sqlConnectionUGP, username);
+                if (users_id == null)
+                {
+                    sql_cm1 = new SqlCommand();
+                    sql_cm1.Connection = sqlConnectionUGP;
+                    sql_cm1.CommandType = CommandType.Text;
+                    sql_cm1.CommandText = @"
+INSERT INTO ugp_users(users_username, users_displayname) VALUES(@users_username, @users_displayname);
+SELECT SCOPE_IDENTITY()";
+                    sql_cm1.Parameters.Add("@users_username", SqlDbType.VarChar, 64).Value = username;
+                    sql_cm1.Parameters.Add("@users_displayname", SqlDbType.VarChar, 64).Value = name;
+                    users_id = Convert.ToInt32(sql_cm1.ExecuteScalar().ToString());
+                    sql_cm1.Dispose();
+                }
+
+                if (users_id != null)
+                {
+                    sql_cm1 = new SqlCommand();
+                    sql_cm1.Connection = sqlConnection;
+                    sql_cm1.CommandType = CommandType.Text;
+                    sql_cm1.CommandText = @"
+INSERT INTO ugp_passusers(users_id, passusers_username, passusers_name, passusers_email, passusers_passhash, passusers_enabled) VALUES(@users_id, @passusers_username, @passusers_name, @passusers_email, @passusers_passhash, @passusers_enabled);
+SELECT SCOPE_IDENTITY()";
+                    sql_cm1.Parameters.Add("@users_id", SqlDbType.Int).Value = users_id;
+                    sql_cm1.Parameters.Add("@passusers_username", SqlDbType.VarChar, 64).Value = username;
+                    sql_cm1.Parameters.Add("@passusers_name", SqlDbType.VarChar, 256).Value = name;
+                    sql_cm1.Parameters.Add("@passusers_email", SqlDbType.VarChar, 256).Value = email;
+                    sql_cm1.Parameters.Add("@passusers_passhash", SqlDbType.VarChar, 72).Value = passhash;
+                    sql_cm1.Parameters.Add("@passusers_enabled", SqlDbType.Bit).Value = (confimrequest ? false : true);
+                    ret = Convert.ToInt32(sql_cm1.ExecuteScalar().ToString());
+                    sql_cm1.Dispose();
+
+                    if (confimrequest && ret != null)
+                    {
+                        string requestToken = GetRandomToken(NewPasswordTokenLength);
+
+                        sql_cm1 = new SqlCommand();
+                        sql_cm1.Connection = sqlConnection;
+                        sql_cm1.CommandType = CommandType.Text;
+                        sql_cm1.CommandText = @"
+DELETE FROM ugp_passusersextra WHERE passusers_id = @passusers_id AND passusersextra_key = @passusersextra_key;
+INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextra_key, passusersextra_datetime) VALUES(@passusersextra_value, @passusers_id, @passusersextra_key, GETDATE())";
+                        sql_cm1.Parameters.Add("@passusersextra_value", SqlDbType.VarChar).Value = requestToken;
+                        sql_cm1.Parameters.Add("@passusers_id", SqlDbType.Int).Value = (int)ret;
+                        sql_cm1.Parameters.Add("@passusersextra_key", SqlDbType.Char, 4).Value = ABUserPassExtraKeys.AddUserConfirmKey;
+                        sql_cm1.ExecuteNonQuery();
+                        sql_cm1.Dispose();
+                    }
+                }
+
+                sql_cm1.Dispose();
+            }
+            catch
+            {
+                sqlConnection.Close();
+                sqlConnectionUGP.Close();
+            }
+
+            return ret;
+        }
+        public Nullable<int> AddUser(string username, string email, string name, string passhash, bool confimrequest)
+        {
+            return AddUser(_sqlConnection, _sqlConnectionUGP, username, email, name, passhash, confimrequest);
+        }
+
+        /// <summary>
+        /// Remove a user
+        /// </summary>
+        /// <param name="sqlConnection"></param>
+        /// <param name="username"></param>
+        /// <returns></returns>
+        public static bool RemoveUser(SqlConnection sqlConnection, string username)
+        {
+            bool ret = false;
+
+            if (!OpenSQLConnection(sqlConnection))
+                return ret;
+
+            int passusers_id = GetId(sqlConnection, username);
+            if (passusers_id == -1)
+                return ret;
+
+            try
+            {
+                SqlCommand sql_cm1 = null;
+                SqlDataReader sql_rd1 = null;
+
+                sql_cm1 = new SqlCommand();
+                sql_cm1.Connection = sqlConnection;
+                sql_cm1.CommandType = CommandType.Text;
+                sql_cm1.CommandText = @"
+INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextra_key, passusersextra_datetime) VALUES(@passusersextra_value, @passusers_id, @passusersextra_key, GETDATE())";
+                sql_cm1.Parameters.Add("@passusersextra_value", SqlDbType.VarChar).Value = passusers_id;
+                sql_cm1.Parameters.Add("@passusers_id", SqlDbType.Int).Value = passusers_id;
+                sql_cm1.Parameters.Add("@passusersextra_key", SqlDbType.Char, 4).Value = ABUserPassExtraKeys.RemoveUserKey;
+                sql_cm1.ExecuteNonQuery();
+                sql_cm1.Dispose();
+
+                ret = true;
+
+                sql_rd1.Dispose();
+                sql_cm1.Dispose();
+            }
+            catch
+            {
+                sqlConnection.Close();
+            }
+
+            return ret;
+        }
+        public bool RemoveUser(string username)
+        {
+            return RemoveUser(_sqlConnection, username);
         }
 
         /// <summary>
