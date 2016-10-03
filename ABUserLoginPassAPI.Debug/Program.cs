@@ -4,7 +4,6 @@ using System;
 using System.Configuration;
 using System.Linq;
 using System.Web.Script.Serialization;
-using static AB.UserLogin.ABUserLogin;
 
 namespace AB.UserLogin.Test
 {
@@ -41,7 +40,7 @@ namespace AB.UserLogin.Test
             Console.WriteLine("IsLogin:     " + userLogin.IsLogin);
 
             //add username and password
-            userLogin.Login(new JavaScriptSerializer().Serialize(new LoginParams() { username = passusers_username, password = plainpassword }), ref errors);
+            userLogin.Login(new JavaScriptSerializer().Serialize(new ABUserLogin.LoginParams() { username = passusers_username, password = plainpassword }), ref errors);
 
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
