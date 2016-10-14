@@ -297,7 +297,7 @@ namespace AB.UserLogin
 
             if (changeParameterParams != null)
             {
-                if (changeParameterParams.parameterKey == ABUserPassExtraKeys.ChangePasswordKey)
+                if (changeParameterParams.parameterKey.Trim() == ABUserPassExtraKeys.ChangePasswordKey)
                     return true;
             }
 
@@ -333,13 +333,13 @@ namespace AB.UserLogin
                 return ret;
             }
 
-            if (changeParameterParams.parameterKey != ABUserPassExtraKeys.ChangePasswordKey)
+            if (changeParameterParams.parameterKey.Trim() != ABUserPassExtraKeys.ChangePasswordKey)
             {
                 errors = errors.Concat(new string[] { String.Format("Can not change {0}.", changeParameterParams.parameterKey) }).ToArray();
                 return ret;
             }
 
-            if (changeParameterParams.parameterKey == ABUserPassExtraKeys.ChangePasswordKey)
+            if (changeParameterParams.parameterKey.Trim() == ABUserPassExtraKeys.ChangePasswordKey)
             {
                 if (!IsLogin && CheckIsLoginOnMethods)
                 {
@@ -394,7 +394,7 @@ namespace AB.UserLogin
 
             if (restoreParameterParams != null)
             {
-                if (restoreParameterParams.parameterKey == ABUserPassExtraKeys.RequestNewPasswordKey)
+                if (restoreParameterParams.parameterKey.Trim() == ABUserPassExtraKeys.RequestNewPasswordKey)
                     return true;
             }
 
@@ -436,7 +436,7 @@ namespace AB.UserLogin
                 return ret;
             }
 
-            if (restoreParameterParams.parameterKey == ABUserPassExtraKeys.RequestNewPasswordKey)
+            if (restoreParameterParams.parameterKey.Trim() == ABUserPassExtraKeys.RequestNewPasswordKey)
             {
                 if (IsLogin && CheckIsLoginOnMethods)
                 {
