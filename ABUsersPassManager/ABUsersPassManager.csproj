@@ -146,6 +146,12 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="App.config" />
+    <None Include="App.Debug.config">
+      <DependentUpon>App.config</DependentUpon>
+    </None>
+    <None Include="App.Release.config">
+      <DependentUpon>App.config</DependentUpon>
+    </None>
     <None Include="Properties\DataSources\AB.UsersPass.Manager.Objects.View.VPassUsers.datasource" />
     <None Include="Properties\DataSources\AB.UsersPass.Manager.Objects.View.VPassUsersExtra.datasource" />
     <None Include="Properties\DataSources\AB.UsersPermissions.Model.Entity.ugp_passusers.datasource" />
@@ -176,7 +182,8 @@
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
-    <PostBuildEvent>for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y</PostBuildEvent>
+    <PostBuildEvent>if exist "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" xcopy "$(ProjectDir)ABPermissionsImporter.config.Debug.bat" "$(TargetDir)ABPermissionsImporter.config.bat" /v /y
+for /F "tokens=1* delims=" %25%25f in ('type "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)\ABUserLogin.txt"') do xcopy "$(ProjectDir)..\..\ABUserLoginPack\ABUserLoginPack\$(OutDir)%25%25f" "$(TargetDir)" /i /y</PostBuildEvent>
   </PropertyGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
@@ -185,4 +192,24 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <UsingTask TaskName="TransformXml" AssemblyFile="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll" />
+  <Target Name="AfterCompile" Condition="Exists('App.$(Configuration).config')">
+    <!--Generate transformed app config in the intermediate directory-->
+    <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
+    <!--Force build process to use the transformed configuration file from now on.-->
+    <ItemGroup>
+      <AppConfigWithTargetPath Remove="App.config" />
+      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
+        <TargetPath>$(TargetFileName).config</TargetPath>
+      </AppConfigWithTargetPath>
+    </ItemGroup>
+  </Target>
+  <!--Override After Publish to support ClickOnce AfterPublish. Target replaces the untransformed config file copied to the deployment directory with the transformed one.-->
+  <Target Name="AfterPublish">
+    <PropertyGroup>
+      <DeployedConfig>$(_DeploymentApplicationDir)$(TargetName)$(TargetExt).config$(_DeploymentFileMappingExtension)</DeployedConfig>
+    </PropertyGroup>
+    <!--Publish copies the untransformed App.config to deployment directory so overwrite it-->
+    <Copy Condition="Exists('$(DeployedConfig)')" SourceFiles="$(IntermediateOutputPath)$(TargetFileName).config" DestinationFiles="$(DeployedConfig)" />
+  </Target>
 </Project>

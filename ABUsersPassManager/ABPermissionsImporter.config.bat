@@ -1,10 +1,10 @@
 @echo off
 
-set dbnamepermissions=abs_ugp
-set dbnameusersgroups=abs_ugp
-set dbhostname=absql01d
-set dbusername=sa
-set dbpassword=123456
+set dbnamepermissions=SQLDATABASE
+set dbnameusersgroups=SQLDATABASEUSERGROUP
+set dbhostname=SQLSERVER
+set dbusername=SQLUSERNAME
+set dbpassword=SQLPASSWORD
 set filename=PermissionsImport.xml
 set syncremote=true
 set addallowall=false
