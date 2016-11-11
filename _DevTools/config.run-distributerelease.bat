@@ -1,5 +1,5 @@
 @echo off
 
-set PROJECTS=ABUsersPassManager,ABUsersPassModel
+set PROJECTS=ABUsersPassManager,ABUsersPassModel,ABUserLoginPassAPI
 set DISTRIBUTIONDIR=..\..\..\
 set RELEASEDIR=..\..\Release
