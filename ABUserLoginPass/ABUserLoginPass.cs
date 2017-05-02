@@ -1196,7 +1196,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private Nullable<PassUser> LoadPassUser(int passuserId)
         {
-            return LoadPassUser(passuserId);
+            return LoadPassUser(_sqlConnection, passuserId);
         }
 
         /// <summary>
@@ -1242,7 +1242,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private int LoadNumWrongLogin(int passusers_id)
         {
-            return LoadNumWrongLogin(passusers_id);
+            return LoadNumWrongLogin(_sqlConnection, passusers_id);
         }
 
         /// <summary>
@@ -1288,7 +1288,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private string LoadLastLoginInfo(int passusers_id)
         {
-            return LoadLastLoginInfo(passusers_id);
+            return LoadLastLoginInfo(_sqlConnection, passusers_id);
         }
 
         /// <summary>
@@ -1334,7 +1334,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private bool LoadChangePasswordAtFirstLogin(int passusers_id)
         {
-            return LoadChangePasswordAtFirstLogin(passusers_id);
+            return LoadChangePasswordAtFirstLogin(_sqlConnection, passusers_id);
         }
 
         /// <summary>
@@ -1380,7 +1380,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private bool LoadRequestNewPassword(int passusers_id)
         {
-            return LoadRequestNewPassword(passusers_id);
+            return LoadRequestNewPassword(_sqlConnection, passusers_id);
         }
 
         /// <summary>
@@ -1426,7 +1426,7 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
         }
         private string LoadRequestNewPasswordToken(int passusers_id)
         {
-            return LoadRequestNewPasswordToken(passusers_id);
+            return LoadRequestNewPasswordToken(_sqlConnection, passusers_id);
         }
 
         /// <summary>
@@ -1475,7 +1475,7 @@ DELETE FROM ugp_passusersextra WHERE passusers_id = @passusers_id AND passuserse
         }
         private string LoadSignUpConfirmToken(int passusers_id)
         {
-            return LoadSignUpConfirmToken(passusers_id);
+            return LoadSignUpConfirmToken(_sqlConnection, passusers_id);
         }
 
         /// <summary>
