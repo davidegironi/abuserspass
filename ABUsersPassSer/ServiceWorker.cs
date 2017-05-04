@@ -23,8 +23,6 @@ namespace AB.UsersPass.Service
     {
         private readonly log4net.ILog log = null;
 
-
-
         private ABUsersPassModel userspasspmodel = new ABUsersPassModel(true);
 
         private readonly string SMTP_host = "";
