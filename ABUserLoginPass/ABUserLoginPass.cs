@@ -1194,9 +1194,9 @@ UPDATE ugp_passusersextra SET passusersextra_value = @passusersextra_value2, pas
 
             return ret;
         }
-        private Nullable<PassUser> LoadPassUser(int passuserId)
+        private Nullable<PassUser> LoadPassUser(string username)
         {
-            return LoadPassUser(_sqlConnection, passuserId);
+            return LoadPassUser(_sqlConnection, username);
         }
 
         /// <summary>
