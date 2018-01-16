@@ -6,7 +6,7 @@ $solutionName = "ABUsersPass"
 $versionMajor = "1"
 $versionMinor = "1"
 $versionBuild = GetVersionBuild
-$versionRevision = "7"
+$versionRevision = "8"
 #build version number
 $assemblyVersion = GetVersion $versionMajor $versionMinor $versionBuild $versionRevision
 $fileVersion = $assemblyVersion
@@ -43,13 +43,7 @@ $builds = @(
 				Name = "ABUsersPassModel.Test";
 			},
 			@{
-				Name = "ABUsersPassModel.TestConsole";
-			},
-			@{
 				Name = "ABUserLoginPass.Test";
-			},
-			@{
-				Name = "ABUserLoginPass.TestConsole";
 			},
 			@{
 				Name = "ABUserLoginPass.Debug";

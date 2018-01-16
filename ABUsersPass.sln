@@ -7,8 +7,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel", "ABUsers
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel.Test", "ABUsersPassModel.Test\ABUsersPassModel.Test.csproj", "{AF1D4A48-8191-4D58-B284-4DB27E0DE137}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel.TestConsole", "ABUsersPassModel.TestConsole\ABUsersPassModel.TestConsole.csproj", "{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassManager", "ABUsersPassManager\ABUsersPassManager.csproj", "{6007980D-6DCD-497A-8387-FFAC460A641B}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassSer", "ABUsersPassSer\ABUsersPassSer.csproj", "{58F0BCBA-97E2-4B27-9BFD-43EE1C0C46EA}"
@@ -16,8 +14,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass", "ABUserLoginPass\ABUserLoginPass.csproj", "{2B2AA278-6AE0-4DE3-8224-39AF0820E8EB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass.Test", "ABUserLoginPass.Test\ABUserLoginPass.Test.csproj", "{0A9D23AB-EE99-4110-BC1E-B1972784DEFF}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass.TestConsole", "ABUserLoginPass.TestConsole\ABUserLoginPass.TestConsole.csproj", "{DAB91E06-4592-4149-AF0E-92E115DE65D0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPass.Debug", "ABUserLoginPass.Debug\ABUserLoginPass.Debug.csproj", "{DB8A4455-B2F8-4191-9EE5-BEC82366537D}"
 EndProject
@@ -39,10 +35,6 @@ Global
 		{AF1D4A48-8191-4D58-B284-4DB27E0DE137}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF1D4A48-8191-4D58-B284-4DB27E0DE137}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AF1D4A48-8191-4D58-B284-4DB27E0DE137}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FE9FDB98-42D0-47EC-A6EE-FB3612CBD888}.Release|Any CPU.Build.0 = Release|Any CPU
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6007980D-6DCD-497A-8387-FFAC460A641B}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -59,10 +51,6 @@ Global
 		{0A9D23AB-EE99-4110-BC1E-B1972784DEFF}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A9D23AB-EE99-4110-BC1E-B1972784DEFF}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0A9D23AB-EE99-4110-BC1E-B1972784DEFF}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DAB91E06-4592-4149-AF0E-92E115DE65D0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DAB91E06-4592-4149-AF0E-92E115DE65D0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DAB91E06-4592-4149-AF0E-92E115DE65D0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DAB91E06-4592-4149-AF0E-92E115DE65D0}.Release|Any CPU.Build.0 = Release|Any CPU
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB8A4455-B2F8-4191-9EE5-BEC82366537D}.Release|Any CPU.ActiveCfg = Release|Any CPU
