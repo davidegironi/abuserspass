@@ -575,8 +575,6 @@
             this.advancedDataGridView_tabExtra_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_tabExtra_main.Size = new System.Drawing.Size(392, 150);
             this.advancedDataGridView_tabExtra_main.TabIndex = 15;
-            this.advancedDataGridView_tabExtra_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_SortStringChanged);
-            this.advancedDataGridView_tabExtra_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_tabExtra_main_FilterStringChanged);
             // 
             // vPassUsersExtraBindingSource
             // 
@@ -624,8 +622,6 @@
             this.advancedDataGridView_main.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.advancedDataGridView_main.Size = new System.Drawing.Size(334, 572);
             this.advancedDataGridView_main.TabIndex = 14;
-            this.advancedDataGridView_main.SortStringChanged += new System.EventHandler(this.advancedDataGridView_main_SortStringChanged);
-            this.advancedDataGridView_main.FilterStringChanged += new System.EventHandler(this.advancedDataGridView_main_FilterStringChanged);
             // 
             // vPassUsersBindingSource
             // 

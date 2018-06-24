@@ -174,16 +174,6 @@ namespace AB.UsersPass.Manager
             return ABDataTableUtils.ToDataTable<VPassUsers>(vPassUsers);
         }
 
-        private void advancedDataGridView_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vPassUsersBindingSource.Filter = advancedDataGridView_main.FilterString;
-        }
-
-        private void advancedDataGridView_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vPassUsersBindingSource.Sort = advancedDataGridView_main.SortString;
-        }
-
         private void button_filters_reload_Click(object sender, EventArgs e)
         {
             ReloadView();
@@ -336,16 +326,6 @@ namespace AB.UsersPass.Manager
 
 
         #region tabExtra
-
-        private void advancedDataGridView_tabExtra_main_FilterStringChanged(object sender, EventArgs e)
-        {
-            vPassUsersExtraBindingSource.Filter = advancedDataGridView_tabExtra_main.FilterString;
-        }
-
-        private void advancedDataGridView_tabExtra_main_SortStringChanged(object sender, EventArgs e)
-        {
-            vPassUsersExtraBindingSource.Sort = advancedDataGridView_tabExtra_main.SortString;
-        }
 
         private object GetDataSourceList_tabExtra()
         {
