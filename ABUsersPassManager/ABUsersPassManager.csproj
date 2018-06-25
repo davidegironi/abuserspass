@@ -68,8 +68,9 @@
     <Reference Include="ABUIGHF">
       <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
     </Reference>
-    <Reference Include="AdvancedDataGridView">
-      <HintPath>..\..\..\ABLogger\ABLogger\packages\Ext\AdvancedDataGridView\AdvancedDataGridView.dll</HintPath>
+    <Reference Include="AdvancedDataGridView, Version=1.1.22225.1, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\DG.AdvancedDataGridView.1.1.22225.1\lib\net40\AdvancedDataGridView.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="IABUserLogin">
       <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
@@ -152,6 +153,7 @@
     <None Include="App.Release.config">
       <DependentUpon>App.config</DependentUpon>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\DataSources\AB.UsersPass.Manager.Objects.View.VPassUsers.datasource" />
     <None Include="Properties\DataSources\AB.UsersPass.Manager.Objects.View.VPassUsersExtra.datasource" />
     <None Include="Properties\DataSources\AB.UsersPermissions.Model.Entity.ugp_passusers.datasource" />
