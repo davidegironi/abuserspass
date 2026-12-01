@@ -16,7 +16,6 @@ using NCrontab;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
-using System.Data.Entity;
 using System.IO;
 using System.Linq;
 using System.Net.Mail;
@@ -24,9 +23,9 @@ using System.Net.Mail;
 namespace AB.UsersPass.Service
 {
 #if NETFRAMEWORK
-        public class ServiceWorker
+    public class ServiceWorker
 #else
-        public class ServiceWorker : AB.Service.ABServiceBase
+    public class ServiceWorker : AB.Service.ABServiceBase
 #endif
     {
         private readonly log4net.ILog log = null;
@@ -75,6 +74,10 @@ namespace AB.UsersPass.Service
             purgeExtraCronTab = ConfigurationManager.AppSettings["purgeExtraCronTab"];
 
             removeUserAccountNotConfirmedCronTab = ConfigurationManager.AppSettings["removeUserAccountNotConfirmedCronTab"];
+
+#if !NETFRAMEWORK
+            ServiceManager = new AB.Service.ABServiceManager(60, Do);
+#endif
         }
 
         public void Do()
@@ -149,7 +152,7 @@ namespace AB.UsersPass.Service
 
             DateTime purgeDate = DateTime.Now.Date.AddDays(ABUserPassExtraKeys.AddUserConfirmWaitPurgeDays);
             List<int> passusers_idToRemove = new List<int>();
-            foreach (ugp_passusersextra passusersextra in userspasspmodel.PassUsersExtra.List(r => r.passusersextra_key == ABUserPassExtraKeys.AddUserConfirmWaitKey && DbFunctions.TruncateTime(r.passusersextra_datetime) <= DbFunctions.TruncateTime(purgeDate)))
+            foreach (ugp_passusersextra passusersextra in userspasspmodel.PassUsersExtra.List(r => r.passusersextra_key == ABUserPassExtraKeys.AddUserConfirmWaitKey && r.passusersextra_datetime.Date <= purgeDate.Date))
             {
                 if (!passusers_idToRemove.Contains(passusersextra.passusers_id))
                     passusers_idToRemove.Add(passusersextra.passusers_id);

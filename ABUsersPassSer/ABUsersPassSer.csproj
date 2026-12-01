@@ -94,6 +94,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel2.csproj" />
+    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel.csproj" />
   </ItemGroup>
 </Project>
