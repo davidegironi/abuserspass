@@ -6,9 +6,13 @@
 #endregion
 
 using AB.Data.Model;
-using AB.UsersGroups.Model;
-using AB.UsersPass.Model.Entity;
 using System;
+using AB.UsersGroups.Model;
+#if NETFRAMEWORK
+using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Context;
+#endif
 
 namespace AB.UsersPass.Model
 {
@@ -26,7 +30,7 @@ namespace AB.UsersPass.Model
         /// </summary>
         public ABUsersPassModel(bool loadExtCalls)
         {
-            Type contextType = typeof(userspassEntities);
+            Type contextType = typeof(userspassContext);
             object[] contextParameters = null;
 
             Initialize(loadExtCalls, contextType, contextParameters);

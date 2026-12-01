@@ -6,10 +6,14 @@
 #endregion
 
 using AB.Data.Model;
-using AB.UsersPass.Model.Entity;
 using AB.UsersPass.Model.Helpers;
 using System;
 using System.Linq;
+#if NETFRAMEWORK
+using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 
 namespace AB.UsersPass.Model
 {

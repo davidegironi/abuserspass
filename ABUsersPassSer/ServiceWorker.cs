@@ -6,7 +6,11 @@
 #endregion
 
 using AB.UsersPass.Model;
+#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 using AB.UsersPass.Model.Helpers;
 using NCrontab;
 using System;
@@ -19,7 +23,11 @@ using System.Net.Mail;
 
 namespace AB.UsersPass.Service
 {
-    public class ServiceWorker
+#if NETFRAMEWORK
+        public class ServiceWorker
+#else
+        public class ServiceWorker : AB.Service.ABServiceBase
+#endif
     {
         private readonly log4net.ILog log = null;
 

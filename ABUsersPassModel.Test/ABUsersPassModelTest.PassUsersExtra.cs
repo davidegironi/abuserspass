@@ -1,4 +1,8 @@
-﻿using AB.UsersPass.Model.Entity;
+﻿#if NETFRAMEWORK
+using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 using AB.UsersPass.Model.Helpers;
 using NUnit.Framework;
 using System;
@@ -29,9 +33,9 @@ namespace AB.UsersPass.Model.Test
             ugp_passusersextra passusersextra = new ugp_passusersextra();
             passusersextra.passusers_id = passusers.passusers_id;
             passusersextra.passusersextra_datetime = DateTime.Now;
-            Assert.IsFalse(userspassmodel.PassUsersExtra.CanAdd(passusersextra));
+            Assert.That(userspassmodel.PassUsersExtra.CanAdd(passusersextra), Is.EqualTo(false));
             passusersextra.passusersextra_key = GetRandomString(4);
-            Assert.IsTrue(userspassmodel.PassUsersExtra.CanAdd(passusersextra));
+            Assert.That(userspassmodel.PassUsersExtra.CanAdd(passusersextra), Is.EqualTo(true));
 
             userspassmodel.PassUsersExtra.Add(passusersextra);
 

@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="userspassModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ugp_passusers">
+          <Key>
+            <PropertyRef Name="passusers_id" />
+          </Key>
+          <Property Name="passusers_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="users_id" Type="int" Nullable="false" />
+          <Property Name="passusers_username" Type="varchar" MaxLength="64" Nullable="false" />
+          <Property Name="passusers_name" Type="varchar" MaxLength="256" Nullable="false" />
+          <Property Name="passusers_email" Type="varchar" MaxLength="256" Nullable="false" />
+          <Property Name="passusers_passhash" Type="varchar" MaxLength="72" Nullable="false" />
+          <Property Name="passusers_enabled" Type="bit" Nullable="false" />
+          <Property Name="passusers_contacts" Type="text" />
+          <Property Name="passusers_notes" Type="text" />
+        </EntityType>
+        <EntityType Name="ugp_passusersextra">
+          <Key>
+            <PropertyRef Name="passusersextra_id" />
+          </Key>
+          <Property Name="passusersextra_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="passusers_id" Type="int" Nullable="false" />
+          <Property Name="passusersextra_key" Type="char" MaxLength="4" Nullable="false" />
+          <Property Name="passusersextra_value" Type="text" />
+          <Property Name="passusersextra_datetime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_ugp_passusersextra_ugp_passusers">
+          <End Role="ugp_passusers" Type="Self.ugp_passusers" Multiplicity="1" />
+          <End Role="ugp_passusersextra" Type="Self.ugp_passusersextra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_passusers">
+              <PropertyRef Name="passusers_id" />
+            </Principal>
+            <Dependent Role="ugp_passusersextra">
+              <PropertyRef Name="passusers_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="userspassModelStoreContainer">
+          <EntitySet Name="ugp_passusers" EntityType="Self.ugp_passusers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ugp_passusersextra" EntityType="Self.ugp_passusersextra" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_ugp_passusersextra_ugp_passusers" Association="Self.FK_ugp_passusersextra_ugp_passusers">
+            <End Role="ugp_passusers" EntitySet="ugp_passusers" />
+            <End Role="ugp_passusersextra" EntitySet="ugp_passusersextra" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="userspassModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ugp_passusers">
+          <Key>
+            <PropertyRef Name="passusers_id" />
+          </Key>
+          <Property Name="passusers_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="users_id" Type="Int32" Nullable="false" />
+          <Property Name="passusers_username" Type="String" MaxLength="64" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="passusers_name" Type="String" MaxLength="256" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="passusers_email" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="false" />
+          <Property Name="passusers_passhash" Type="String" MaxLength="72" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="passusers_enabled" Type="Boolean" Nullable="false" />
+          <Property Name="passusers_contacts" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="passusers_notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ugp_passusersextra" Relationship="userspassModel.FK_ugp_passusersextra_ugp_passusers" FromRole="ugp_passusers" ToRole="ugp_passusersextra" />
+        </EntityType>
+        <EntityContainer Name="userspassContext" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ugp_passusers" EntityType="Self.ugp_passusers" />
+          <EntitySet Name="ugp_passusersextra" EntityType="userspassModel.ugp_passusersextra" />
+          <AssociationSet Name="FK_ugp_passusersextra_ugp_passusers" Association="userspassModel.FK_ugp_passusersextra_ugp_passusers">
+            <End Role="ugp_passusers" EntitySet="ugp_passusers" />
+            <End Role="ugp_passusersextra" EntitySet="ugp_passusersextra" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="ugp_passusersextra">
+          <Key>
+            <PropertyRef Name="passusersextra_id" />
+          </Key>
+          <Property Name="passusersextra_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="passusers_id" Type="Int32" Nullable="false" />
+          <Property Name="passusersextra_key" Type="String" Nullable="false" MaxLength="4" FixedLength="true" Unicode="false" />
+          <Property Name="passusersextra_value" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="ugp_passusers" Relationship="userspassModel.FK_ugp_passusersextra_ugp_passusers" FromRole="ugp_passusersextra" ToRole="ugp_passusers" />
+          <Property Name="passusersextra_datetime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <Association Name="FK_ugp_passusersextra_ugp_passusers">
+          <End Type="userspassModel.ugp_passusers" Role="ugp_passusers" Multiplicity="1" />
+          <End Type="userspassModel.ugp_passusersextra" Role="ugp_passusersextra" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ugp_passusers">
+              <PropertyRef Name="passusers_id" />
+            </Principal>
+            <Dependent Role="ugp_passusersextra">
+              <PropertyRef Name="passusers_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="userspassModelStoreContainer" CdmEntityContainer="userspassContext">
+          <EntitySetMapping Name="ugp_passusers">
+            <EntityTypeMapping TypeName="userspassModel.ugp_passusers">
+              <MappingFragment StoreEntitySet="ugp_passusers">
+                <ScalarProperty Name="passusers_email" ColumnName="passusers_email" />
+                <ScalarProperty Name="passusers_id" ColumnName="passusers_id" />
+                <ScalarProperty Name="users_id" ColumnName="users_id" />
+                <ScalarProperty Name="passusers_username" ColumnName="passusers_username" />
+                <ScalarProperty Name="passusers_name" ColumnName="passusers_name" />
+                <ScalarProperty Name="passusers_passhash" ColumnName="passusers_passhash" />
+                <ScalarProperty Name="passusers_enabled" ColumnName="passusers_enabled" />
+                <ScalarProperty Name="passusers_contacts" ColumnName="passusers_contacts" />
+                <ScalarProperty Name="passusers_notes" ColumnName="passusers_notes" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ugp_passusersextra">
+            <EntityTypeMapping TypeName="userspassModel.ugp_passusersextra">
+              <MappingFragment StoreEntitySet="ugp_passusersextra">
+                <ScalarProperty Name="passusersextra_datetime" ColumnName="passusersextra_datetime" />
+                <ScalarProperty Name="passusersextra_value" ColumnName="passusersextra_value" />
+                <ScalarProperty Name="passusersextra_key" ColumnName="passusersextra_key" />
+                <ScalarProperty Name="passusers_id" ColumnName="passusers_id" />
+                <ScalarProperty Name="passusersextra_id" ColumnName="passusersextra_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -23,7 +23,7 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.UserExists(passusers.passusers_username));
+            Assert.That(userloginpass.UserExists(passusers.passusers_username), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -43,12 +43,12 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.IsUserEnabled(passusers.passusers_username));
+            Assert.That(userloginpass.IsUserEnabled(passusers.passusers_username), Is.EqualTo(true));
 
             passusers.passusers_enabled = false;
             userspassmodel.PassUsers.Update(passusers);
 
-            Assert.IsFalse(userloginpass.IsUserEnabled(passusers.passusers_username));
+            Assert.That(userloginpass.IsUserEnabled(passusers.passusers_username), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -231,7 +231,7 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+            Assert.That(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -253,14 +253,14 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(false));
 
             userloginpass.RequestNewPassword(passusers.passusers_username);
-            Assert.IsTrue(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(true));
 
             userloginpass.Login(passusers.passusers_username, plainpassword);
 
-            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -318,14 +318,14 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword), Is.EqualTo(true));
 
-            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword + "x"));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword + "x"), Is.EqualTo(false));
 
             passusers.passusers_enabled = false;
             userspassmodel.PassUsers.Update(passusers);
 
-            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -347,14 +347,14 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.IsUserEnabled(passusers.passusers_username));
+            Assert.That(userloginpass.IsUserEnabled(passusers.passusers_username), Is.EqualTo(true));
 
             for (int i = 0; i < ABUserLoginPass.MaxNumWrongLogin; i++)
                 userloginpass.Login(passusers.passusers_username, plainpassword + "x");
 
-            Assert.IsFalse(userloginpass.IsUserEnabled(passusers.passusers_username));
+            Assert.That(userloginpass.IsUserEnabled(passusers.passusers_username), Is.EqualTo(false));
 
-            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -378,19 +378,19 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+            Assert.That(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username), Is.EqualTo(true));
 
-            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword2));
-
-            errors = new string[] { };
-            Assert.IsFalse(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword + "1", plainpassword + "2", ref errors));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword2), Is.EqualTo(false));
 
             errors = new string[] { };
-            Assert.IsTrue(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword2, plainpassword2, ref errors));
+            Assert.That(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword + "1", plainpassword + "2", ref errors), Is.EqualTo(false));
 
-            Assert.IsFalse(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username));
+            errors = new string[] { };
+            Assert.That(userloginpass.ChangePassword(passusers.passusers_username, plainpassword, plainpassword2, plainpassword2, ref errors), Is.EqualTo(true));
 
-            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword2));
+            Assert.That(userloginpass.GetChangePasswordAtFirstLogin(passusers.passusers_username), Is.EqualTo(false));
+
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword2), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -412,10 +412,10 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(false));
 
-            Assert.IsTrue(userloginpass.RequestNewPassword(passusers.passusers_username));
-            Assert.IsTrue(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.RequestNewPassword(passusers.passusers_username), Is.EqualTo(true));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -439,18 +439,18 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsFalse(userloginpass.Login(passusers.passusers_username, plainpassword2));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword2), Is.EqualTo(false));
 
             userloginpass.RequestNewPassword(passusers.passusers_username);
             string token1 = userloginpass.GetRequestNewPasswordToken(passusers.passusers_username);
 
             errors = new string[] { };
-            Assert.IsTrue(userloginpass.ChangePasswordFromRequest(passusers.passusers_username, token1, plainpassword2, plainpassword2, ref errors));
+            Assert.That(userloginpass.ChangePasswordFromRequest(passusers.passusers_username, token1, plainpassword2, plainpassword2, ref errors), Is.EqualTo(true));
 
-            Assert.IsFalse(userloginpass.GetRequestNewPassword(passusers.passusers_username));
+            Assert.That(userloginpass.GetRequestNewPassword(passusers.passusers_username), Is.EqualTo(false));
             Assert.That(userloginpass.GetRequestNewPasswordToken(passusers.passusers_username), Is.Null.Or.Empty);
 
-            Assert.IsTrue(userloginpass.Login(passusers.passusers_username, plainpassword2));
+            Assert.That(userloginpass.Login(passusers.passusers_username, plainpassword2), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }

@@ -1,9 +1,9 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.30804.86
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35707.178
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel", "ABUsersPassModel\ABUsersPassModel.csproj", "{D3310346-9669-4D88-B9F1-5CF8D52A615C}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel2", "ABUsersPassModel2\ABUsersPassModel2.csproj", "{D3310346-9669-4D88-B9F1-5CF8D52A615C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel.Test", "ABUsersPassModel.Test\ABUsersPassModel.Test.csproj", "{AF1D4A48-8191-4D58-B284-4DB27E0DE137}"
 EndProject
@@ -20,6 +20,12 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPassAPI", "ABUserLoginPassAPI\ABUserLoginPassAPI.csproj", "{56FA053D-B3CF-41A7-A938-1415136340D5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUserLoginPassAPI.Debug", "ABUserLoginPassAPI.Debug\ABUserLoginPassAPI.Debug.csproj", "{6148487D-87F8-467B-88B2-02755017B6DC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModelEFFramework", "ABUsersPassModelEFFramework\ABUsersPassModelEFFramework.csproj", "{2307E1F6-05B8-40DE-A250-C05C0A570211}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModelEFCore", "ABUsersPassModelEFCore\ABUsersPassModelEFCore.csproj", "{648CCA88-9A66-43E4-A6D4-045F1F046E75}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ABUsersPassModel", "ABUsersPassModel\ABUsersPassModel.csproj", "{8DCCFC78-36F0-48F4-8C1D-48AA0904C874}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -63,6 +69,18 @@ Global
 		{6148487D-87F8-467B-88B2-02755017B6DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6148487D-87F8-467B-88B2-02755017B6DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6148487D-87F8-467B-88B2-02755017B6DC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2307E1F6-05B8-40DE-A250-C05C0A570211}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2307E1F6-05B8-40DE-A250-C05C0A570211}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2307E1F6-05B8-40DE-A250-C05C0A570211}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2307E1F6-05B8-40DE-A250-C05C0A570211}.Release|Any CPU.Build.0 = Release|Any CPU
+		{648CCA88-9A66-43E4-A6D4-045F1F046E75}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{648CCA88-9A66-43E4-A6D4-045F1F046E75}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{648CCA88-9A66-43E4-A6D4-045F1F046E75}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{648CCA88-9A66-43E4-A6D4-045F1F046E75}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8DCCFC78-36F0-48F4-8C1D-48AA0904C874}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8DCCFC78-36F0-48F4-8C1D-48AA0904C874}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8DCCFC78-36F0-48F4-8C1D-48AA0904C874}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8DCCFC78-36F0-48F4-8C1D-48AA0904C874}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

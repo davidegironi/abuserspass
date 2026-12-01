@@ -6,12 +6,20 @@
 #endregion
 
 using AB.Data.Model;
-using AB.UsersGroups.Model.Entity;
-using AB.UsersPass.Model.Entity;
 using System;
 using System.Linq;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+#if NETFRAMEWORK
+using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
+#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 
 namespace AB.UsersPass.Model
 {

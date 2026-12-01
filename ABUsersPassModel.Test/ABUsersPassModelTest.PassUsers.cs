@@ -1,5 +1,10 @@
-﻿using AB.UsersGroups.Model.Entity;
+﻿#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using AB.UsersPass.Model.Helpers;
 using NUnit.Framework;
 using System.Linq;
@@ -23,7 +28,7 @@ namespace AB.UsersPass.Model.Test
             passusers.passusers_enabled = true;
             passusers.passusers_passhash = passusers_passhash;
 
-            Assert.IsTrue(userspassmodel.PassUsers.CanAdd(passusers));
+            Assert.That(userspassmodel.PassUsers.CanAdd(passusers), Is.EqualTo(true));
         }
 
         [Test]
@@ -39,7 +44,7 @@ namespace AB.UsersPass.Model.Test
             passusers.passusers_enabled = true;
             //no password hash
 
-            Assert.IsFalse(userspassmodel.PassUsers.CanAdd(passusers));
+            Assert.That(userspassmodel.PassUsers.CanAdd(passusers), Is.EqualTo(false));
         }
 
         [Test]
@@ -58,7 +63,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsFalse(userspassmodel.PassUsers.CanAdd(passusers)); //already added
+            Assert.That(userspassmodel.PassUsers.CanAdd(passusers), Is.EqualTo(false)); //already added
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -110,11 +115,11 @@ namespace AB.UsersPass.Model.Test
             usersextraattributes.usersextraattributes_value = "test";
             usersgroupsmodel.UsersExtraAttributes.Add(usersextraattributes);
 
-            Assert.IsFalse(userspassmodel.PassUsers.CanRemoveWithUser(passusers));
+            Assert.That(userspassmodel.PassUsers.CanRemoveWithUser(passusers), Is.EqualTo(false));
 
             usersgroupsmodel.UsersExtraAttributes.Remove(usersextraattributes);
 
-            Assert.IsTrue(userspassmodel.PassUsers.CanRemoveWithUser(passusers));
+            Assert.That(userspassmodel.PassUsers.CanRemoveWithUser(passusers), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }
@@ -160,7 +165,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userspassmodel.PassUsers.CanRemove(passusers));
+            Assert.That(userspassmodel.PassUsers.CanRemove(passusers), Is.EqualTo(true));
 
             userspassmodel.PassUsers.Remove(passusers);
 
@@ -210,7 +215,7 @@ namespace AB.UsersPass.Model.Test
 
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.IsTrue(userspassmodel.PassUsers.CanUpdate(passusers));
+            Assert.That(userspassmodel.PassUsers.CanUpdate(passusers), Is.EqualTo(true));
 
             string passusers_username2 = GetRandomString(8);
             string passusers_name2 = GetRandomString(8);
@@ -226,7 +231,7 @@ namespace AB.UsersPass.Model.Test
             userspassmodel.PassUsers.Add(passusers2);
 
             passusers.passusers_username = passusers_username2;
-            Assert.IsFalse(userspassmodel.PassUsers.CanUpdate(passusers));
+            Assert.That(userspassmodel.PassUsers.CanUpdate(passusers), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
             userspassmodel.PassUsers.RemoveWithUser(passusers2);
@@ -250,7 +255,7 @@ namespace AB.UsersPass.Model.Test
 
             passusers.passusers_username = GetRandomString(8);
 
-            Assert.IsFalse(userspassmodel.PassUsers.CanUpdate(passusers));
+            Assert.That(userspassmodel.PassUsers.CanUpdate(passusers), Is.EqualTo(false));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }

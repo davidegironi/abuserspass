@@ -1587,7 +1587,6 @@ INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextr
             try
             {
                 SqlCommand sql_cm1 = null;
-                SqlDataReader sql_rd1 = null;
 
                 sql_cm1 = new SqlCommand();
                 sql_cm1.Connection = sqlConnection;
@@ -1602,7 +1601,6 @@ INSERT INTO ugp_passusersextra(passusersextra_value, passusers_id, passusersextr
 
                 ret = true;
 
-                sql_rd1.Dispose();
                 sql_cm1.Dispose();
             }
             catch

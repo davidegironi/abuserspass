@@ -17,11 +17,6 @@ namespace AB.UsersPass.Model.Helpers
     public class ABUsersPassPassword
     {
         /// <summary>
-        /// Hashing algorithms used to verify one-way-hashed passwords, es SHA256, SHA1, MD5
-        /// </summary>
-        private const string HashingAlgorithm = "SHA256";
-
-        /// <summary>
         /// Salt value size
         /// </summary>
         private const int SaltValueSize = 4;
@@ -143,7 +138,7 @@ namespace AB.UsersPass.Model.Helpers
         /// <returns></returns>
         public static bool VerifyHashedPassword(string password, string storedPassword)
         {
-            return VerifyHashedPassword(password, storedPassword, HashAlgorithm.Create(HashingAlgorithm));
+            return VerifyHashedPassword(password, storedPassword, SHA256.Create());
         }
 
         /// <summary>
@@ -202,7 +197,7 @@ namespace AB.UsersPass.Model.Helpers
         /// <returns></returns>
         public static string HashPassword(string password, string saltValue)
         {
-            return HashPassword(password, saltValue, HashAlgorithm.Create(HashingAlgorithm));
+            return HashPassword(password, saltValue, SHA256.Create());
         }
 
         /// <summary>
@@ -212,7 +207,7 @@ namespace AB.UsersPass.Model.Helpers
         /// <returns></returns>
         public static string HashPassword(string password)
         {
-            return HashPassword(password, GenerateSaltValue(), HashAlgorithm.Create(HashingAlgorithm));
+            return HashPassword(password, GenerateSaltValue(), SHA256.Create());
         }
 
         /// <summary>

@@ -1,6 +1,4 @@
-﻿using System;
-using AB.UsersGroups.Model;
-using AB.UsersPass.Model.Helpers;
+﻿using AB.UsersPass.Model.Helpers;
 using NUnit.Framework;
 
 namespace AB.UsersPass.Model.Test
@@ -12,10 +10,10 @@ namespace AB.UsersPass.Model.Test
         public void ABUsersPassPassword_IsPasswordValid1()
         {
             string[] errors = new string[] { };
-            Assert.IsFalse(ABUsersPassPassword.IsPasswordValid("123", ref errors));
-            Assert.IsFalse(ABUsersPassPassword.IsPasswordValid("1testyyy", ref errors));
-            Assert.IsFalse(ABUsersPassPassword.IsPasswordValid("1Test", ref errors));
-            Assert.IsTrue(ABUsersPassPassword.IsPasswordValid("1Testy", ref errors));
+            Assert.That(ABUsersPassPassword.IsPasswordValid("123", ref errors), Is.EqualTo(false));
+            Assert.That(ABUsersPassPassword.IsPasswordValid("1testyyy", ref errors), Is.EqualTo(false));
+            Assert.That(ABUsersPassPassword.IsPasswordValid("1Test", ref errors), Is.EqualTo(false));
+            Assert.That(ABUsersPassPassword.IsPasswordValid("1Testy", ref errors), Is.EqualTo(true));
         }
 
         [Test]
@@ -36,9 +34,9 @@ namespace AB.UsersPass.Model.Test
         {
             string hashedpassword = ABUsersPassPassword.HashPassword("Test");
 
-            Assert.IsTrue(ABUsersPassPassword.VerifyHashedPassword("Test", hashedpassword));
-            Assert.IsFalse(ABUsersPassPassword.VerifyHashedPassword("Testa", hashedpassword));
-            Assert.IsFalse(ABUsersPassPassword.VerifyHashedPassword("Test", hashedpassword + "a"));
+            Assert.That(ABUsersPassPassword.VerifyHashedPassword("Test", hashedpassword), Is.EqualTo(true));
+            Assert.That(ABUsersPassPassword.VerifyHashedPassword("Testa", hashedpassword), Is.EqualTo(false));
+            Assert.That(ABUsersPassPassword.VerifyHashedPassword("Test", hashedpassword + "a"), Is.EqualTo(false));
         }
 
     }

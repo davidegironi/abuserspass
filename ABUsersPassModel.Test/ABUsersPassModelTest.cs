@@ -1,6 +1,6 @@
-﻿using System;
-using AB.UsersGroups.Model;
+﻿using AB.UsersGroups.Model;
 using NUnit.Framework;
+using System;
 
 namespace AB.UsersPass.Model.Test
 {

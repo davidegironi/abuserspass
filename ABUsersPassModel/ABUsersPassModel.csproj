@@ -1,149 +1,82 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{D3310346-9669-4D88-B9F1-5CF8D52A615C}</ProjectGuid>
-    <OutputType>Library</OutputType>
-    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
+    <NoWarn>$(NoWarn);CS8981</NoWarn>
+    <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.UsersPass.Model</RootNamespace>
-    <AssemblyName>ABUsersPassModel</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <DebugSymbols>true</DebugSymbols>
-    <DebugType>full</DebugType>
-    <Optimize>false</Optimize>
-    <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>DEBUG;TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-    <OutputPath>bin\Release\</OutputPath>
-    <DefineConstants>TRACE</DefineConstants>
-    <ErrorReport>prompt</ErrorReport>
-    <WarningLevel>4</WarningLevel>
-    <Prefer32Bit>false</Prefer32Bit>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <Version>1.3.32326.1</Version>
+    <AssemblyVersion>1.3.32326.1</AssemblyVersion>
+    <FileVersion>1.3.32326.1</FileVersion>
+    <PackageVersion>1.3.32326.1</PackageVersion>
+    <AssemblyTitle>ABUsersPassModel</AssemblyTitle>
+    <Title>UsersPass model</Title>
+    <Product>UsersPass model</Product>
+    <Description>UsersPass data model</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/abuserspass</RepositoryUrl>
+    <PackageId>AvioBrain.UsersPassModel</PackageId>
+    <PackageTags>datamodel, userspass</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abuserspass</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_mupgui.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="ABUsersGroupsModel">
-      <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
-    </Reference>
-    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
-      <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System" />
-    <Reference Include="System.ComponentModel.DataAnnotations" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Runtime.Serialization" />
-    <Reference Include="System.Security" />
-    <Reference Include="System.Xml.Linq" />
-    <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="ABUsersPassModel.cs" />
-    <Compile Include="Entity\Model_userspass.Context.cs">
-      <AutoGen>True</AutoGen>
+    <Compile Include="..\ABUsersPassModelEFFramework\Model_userspass.Designer.cs">
       <DesignTime>True</DesignTime>
-      <DependentUpon>Model_userspass.Context.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\Model_userspass.cs">
       <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Model_userspass.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\Model_userspass.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
       <DependentUpon>Model_userspass.edmx</DependentUpon>
     </Compile>
-    <Compile Include="Entity\ugp_passusers.cs">
-      <DependentUpon>Model_userspass.tt</DependentUpon>
-    </Compile>
-    <Compile Include="Entity\ugp_passusersextra.cs">
-      <DependentUpon>Model_userspass.tt</DependentUpon>
-    </Compile>
-    <Compile Include="FixEfProviderServicesProblem.cs" />
-    <Compile Include="Helpers\ABUsersPassPassword.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Repositories\PassUsersExtraRepository.cs" />
-    <Compile Include="Repositories\PassUsersRepository.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
-    <EntityDeploy Include="Entity\Model_userspass.edmx">
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_mupgui.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32305.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32305.1" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <PackageReference Include="EntityFramework" Version="6.5.2" />
+    <Compile Include="..\ABUsersPassModelEFFramework\Model_userspass.Context.cs" Link="Entity\Framework\Model_userspass.Context.cs" />
+    <Compile Include="..\ABUsersPassModelEFFramework\ugp_passusers.cs" Link="Entity\Framework\ugp_passusers.cs" />
+    <Compile Include="..\ABUsersPassModelEFFramework\ugp_passusersextra.cs" Link="Entity\Framework\ugp_passusersextra.cs" />
+    <EntityDeploy Include="..\ABUsersPassModelEFFramework\Model_userspass.edmx" Link="Entity\Framework\Model_userspass.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>Model_userspass.Designer.cs</LastGenOutput>
+      <EmbedInOutputAssembly>true</EmbedInOutputAssembly>
     </EntityDeploy>
-    <None Include="App.Debug.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Include="App.Release.config">
-      <DependentUpon>App.config</DependentUpon>
-    </None>
-    <None Include="Entity\Model_userspass.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model_userspass.edmx</DependentUpon>
-      <LastGenOutput>Model_userspass.Context.cs</LastGenOutput>
-    </None>
-    <None Include="Entity\Model_userspass.edmx.diagram">
-      <DependentUpon>Model_userspass.edmx</DependentUpon>
-    </None>
-    <None Include="Entity\Model_userspass.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>Model_userspass.edmx</DependentUpon>
-      <LastGenOutput>Model_userspass.cs</LastGenOutput>
-    </None>
-    <Compile Include="Helpers\ABUserPassExtraKeys.cs" />
-    <None Include="packages.config" />
+    <None Include="..\ABUsersPassModelEFFramework\Model_userspass.edmx.diagram" Link="Entity\Framework\Model_userspass.edmx.diagram" />
+    <None Include="..\ABUsersPassModelEFFramework\Model_userspass.Context.tt" Link="Entity\Framework\Model_userspass.Context.tt" />
+    <None Include="..\ABUsersPassModelEFFramework\Model_userspass.tt" Link="Entity\Framework\Model_userspass.tt" />
   </ItemGroup>
-  <ItemGroup>
-    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.0" />
+    <Compile Include="..\ABUsersPassModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
-       Other similar extension points exist, see Microsoft.Common.targets.
-  <Target Name="BeforeBuild">
-  </Target>
-  <Target Name="AfterBuild">
-  </Target>
-  -->
-  <UsingTask TaskName="TransformXml" AssemblyFile="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Web\Microsoft.Web.Publishing.Tasks.dll" />
-  <Target Name="AfterCompile" Condition="Exists('App.$(Configuration).config')">
-    <!--Generate transformed app config in the intermediate directory-->
-    <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
-    <!--Force build process to use the transformed configuration file from now on.-->
-    <ItemGroup>
-      <AppConfigWithTargetPath Remove="App.config" />
-      <AppConfigWithTargetPath Include="$(IntermediateOutputPath)$(TargetFileName).config">
-        <TargetPath>$(TargetFileName).config</TargetPath>
-      </AppConfigWithTargetPath>
-    </ItemGroup>
-  </Target>
-  <!--Override After Publish to support ClickOnce AfterPublish. Target replaces the untransformed config file copied to the deployment directory with the transformed one.-->
-  <Target Name="AfterPublish">
-    <PropertyGroup>
-      <DeployedConfig>$(_DeploymentApplicationDir)$(TargetName)$(TargetExt).config$(_DeploymentFileMappingExtension)</DeployedConfig>
-    </PropertyGroup>
-    <!--Publish copies the untransformed App.config to deployment directory so overwrite it-->
-    <Copy Condition="Exists('$(DeployedConfig)')" SourceFiles="$(IntermediateOutputPath)$(TargetFileName).config" DestinationFiles="$(DeployedConfig)" />
-  </Target>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+    <Compile Include="..\ABUsersPassModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
 </Project>
