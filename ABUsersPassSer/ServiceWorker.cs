@@ -102,7 +102,7 @@ namespace AB.UsersPass.Service
                 log.Error("Error: exception happens computing add user confirm sender.");
             }
 
-            if (purgeExtraNextOccurrence < DateTime.Now || purgeExtraNextOccurrence == null)
+            if (purgeExtraNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(purgeExtraCronTab);
                 purgeExtraNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));
@@ -117,7 +117,7 @@ namespace AB.UsersPass.Service
                 }
             }
 
-            if (removeUserAccountNotConfirmedNextOccurrence < DateTime.Now || removeUserAccountNotConfirmedNextOccurrence == null)
+            if (removeUserAccountNotConfirmedNextOccurrence < DateTime.Now)
             {
                 CrontabSchedule c = CrontabSchedule.Parse(removeUserAccountNotConfirmedCronTab);
                 removeUserAccountNotConfirmedNextOccurrence = c.GetNextOccurrence(DateTime.Now, DateTime.Now.AddYears(1));

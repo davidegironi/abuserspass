@@ -1,4 +1,10 @@
-﻿namespace AB.UsersPass.Manager
+﻿#if NETFRAMEWORK
+using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+# endif
+
+namespace AB.UsersPass.Manager
 {
     partial class FormPassUsers
     {
@@ -279,7 +285,7 @@
             // 
             // ugp_passusersBindingSource
             // 
-            this.ugp_passusersBindingSource.DataSource = typeof(AB.UsersPass.Model.Entity.ugp_passusers);
+            this.ugp_passusersBindingSource.DataSource = typeof(ugp_passusers);
             // 
             // passusers_enabledCheckBox
             // 
@@ -488,7 +494,7 @@
             // 
             // ugp_passusersextraBindingSource
             // 
-            this.ugp_passusersextraBindingSource.DataSource = typeof(AB.UsersPass.Model.Entity.ugp_passusersextra);
+            this.ugp_passusersextraBindingSource.DataSource = typeof(ugp_passusersextra);
             // 
             // passusersextra_datetimeDateTimePicker
             // 

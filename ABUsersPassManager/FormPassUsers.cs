@@ -9,7 +9,11 @@ using AB.Data.Model.Helpers;
 using AB.UI.GHF;
 using AB.UsersPass.Manager.Objects.View;
 using AB.UsersPass.Model;
+#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 using AB.UsersPass.Model.Helpers;
 using System;
 using System.Collections.Generic;

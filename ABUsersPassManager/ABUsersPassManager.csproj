@@ -1,14 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
-    <TargetFrameworks>net452</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.UsersPass.Manager</RootNamespace>
     <OutputType>WinExe</OutputType>
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
+    <Version>1.3.32325.1</Version>
+    <AssemblyVersion>1.3.32325.1</AssemblyVersion>
+    <FileVersion>1.3.32325.1</FileVersion>
     <Title>UsersPass Manager</Title>
     <Product>UsersPass Manager</Product>
     <Authors>Davide Gironi</Authors>
@@ -66,70 +66,25 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <PackageReference Include="DG.AdvancedDataGridView" Version="1.1.25411.9" />
+    <PackageReference Include="AvioBrain.UIGHF" Version="1.3.32309.1" />
+    <PackageReference Include="AvioBrain.UserLoginFaker" Version="1.3.32309.1" />
+    <PackageReference Include="DG.AdvancedDataGridView" Version="1.2.32219.20" />
   </ItemGroup>
-  <ItemGroup>
-    <Reference Include="ABDataConcurrencyHelper">
-      <HintPath>..\packages\Ext\ABUIGHF\ABDataConcurrencyHelper.dll</HintPath>
-    </Reference>
-    <Reference Include="ABDataLoggedModel">
-      <HintPath>..\packages\Ext\ABUIGHF\ABDataLoggedModel.dll</HintPath>
-    </Reference>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABUIGHF\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="ABLicense">
-      <HintPath>..\packages\Ext\ABUIGHF\ABLicense.dll</HintPath>
-    </Reference>
-    <Reference Include="ABLoggerEvents">
-      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerEvents.dll</HintPath>
-    </Reference>
-    <Reference Include="ABLoggerSQL">
-      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQL.dll</HintPath>
-    </Reference>
-    <Reference Include="ABLoggerSQLEntity">
-      <HintPath>..\packages\Ext\ABUIGHF\ABLoggerSQLEntity.dll</HintPath>
-    </Reference>
-    <Reference Include="ABPermissionsClient">
-      <HintPath>..\packages\Ext\ABUIGHF\ABPermissionsClient.dll</HintPath>
-    </Reference>
-    <Reference Include="ABSettingsClient">
-      <HintPath>..\packages\Ext\ABUIGHF\ABSettingsClient.dll</HintPath>
-    </Reference>
-    <Reference Include="ABUIGHF">
-      <HintPath>..\packages\Ext\ABUIGHF\ABUIGHF.dll</HintPath>
-    </Reference>
-    <Reference Include="IABUserLogin">
-      <HintPath>..\packages\Ext\ABUIGHF\IABUserLogin.dll</HintPath>
-    </Reference>
-    <Reference Include="MongoDB.Bson, Version=1.10.0.62, Culture=neutral, PublicKeyToken=f686731cfb9cc103, processorArchitecture=MSIL">
-      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Bson.dll</HintPath>
-      <SpecificVersion>False</SpecificVersion>
-    </Reference>
-    <Reference Include="MongoDB.Driver, Version=1.10.0.62, Culture=neutral, PublicKeyToken=f686731cfb9cc103, processorArchitecture=MSIL">
-      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Driver.dll</HintPath>
-      <SpecificVersion>False</SpecificVersion>
-    </Reference>
-    <Reference Include="MongoDB.Driver.Core">
-      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Driver.Core.dll</HintPath>
-    </Reference>
-    <Reference Include="MongoDB.Driver.Legacy">
-      <HintPath>..\packages\Ext\ABUIGHF\MongoDB.Driver.Legacy.dll</HintPath>
-    </Reference>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.configuration" />
+    <Reference Include="System.Data.Entity" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Deployment" />
     <Reference Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel2.csproj" />
+    <Content Include="Resources\Images\ico_mupgui.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="..\packages\Ext\ABUserLoginFaker\ABUserLoginFaker.dll">
-      <Link>ABUserLoginFaker.dll</Link>
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
-    <Content Include="Resources\Images\ico_mupgui.ico" />
+    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel.csproj" />
   </ItemGroup>
 </Project>

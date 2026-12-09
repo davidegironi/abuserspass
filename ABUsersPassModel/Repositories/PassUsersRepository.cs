@@ -137,7 +137,7 @@ namespace AB.UsersPass.Model
             foreach (ugp_passusers item in items)
             {
                 ugp_users users = BaseModel.usersgroupsmodel.Users.FirstOrDefault(r => r.users_id == item.users_id);
-                if (users.users_displayname != item.passusers_name)
+                if (users != null && users.users_displayname != item.passusers_name)
                 {
                     users.users_displayname = item.passusers_name;
                     try
