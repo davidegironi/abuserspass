@@ -6,7 +6,11 @@
 #endregion
 
 using AB.UsersPass.Model;
+#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 using System;
 using System.Configuration;
 using System.Linq;

@@ -1,7 +1,16 @@
-﻿using AB.UsersGroups.Model.Entity;
+﻿#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
+#if NETFRAMEWORK
+using AB.UsersGroups.Model.Entity;
+#else
+using AB.UsersGroups.Model.Entity.Models;
+#endif
 using NUnit.Framework;
 using System;
+using System.Runtime.InteropServices;
 
 namespace AB.UserLogin.Test
 {
@@ -481,22 +490,29 @@ namespace AB.UserLogin.Test
         [Test]
         public void AddUser1()
         {
-            string passusers_username = GetRandomString(8);
-            string passusers_name = GetRandomString(8);
-            string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
+            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+            {
+                string passusers_username = GetRandomString(8);
+                string passusers_name = GetRandomString(8);
+                string passusers_passhash = ABUserLoginPass.HashPassword(GetRandomString(8));
 
-            Assert.That(userloginpass.GetMainUserId(passusers_username), Is.EqualTo(null));
+                Assert.That(userloginpass.GetMainUserId(passusers_username), Is.EqualTo(null));
 
-            Nullable<int> passusers_id = userloginpass.AddUser(passusers_username, "test@test.com", passusers_name, passusers_passhash, true);
-            Assert.That(passusers_id, Is.Not.EqualTo(null));
+                Nullable<int> passusers_id = userloginpass.AddUser(passusers_username, "test@test.com", passusers_name, passusers_passhash, true);
+                Assert.That(passusers_id, Is.Not.EqualTo(null));
 
-            ugp_passusers passusers = userspassmodel.PassUsers.FirstOrDefault(r => r.passusers_username == passusers_username);
-            Assert.That(passusers_id, Is.EqualTo(passusers.passusers_id));
+                ugp_passusers passusers = userspassmodel.PassUsers.FirstOrDefault(r => r.passusers_username == passusers_username);
+                Assert.That(passusers_id, Is.EqualTo(passusers.passusers_id));
 
-            Assert.That(userloginpass.GetUserId(passusers_username), Is.EqualTo(userloginpass.GetMainUserId(passusers_username)));
-            Assert.False(userloginpass.IsUserEnabled(passusers_username));
+                Assert.That(userloginpass.GetUserId(passusers_username), Is.EqualTo(userloginpass.GetMainUserId(passusers_username)));
+                Assert.That(userloginpass.IsUserEnabled(passusers_username), Is.EqualTo(false));
 
-            userspassmodel.PassUsers.RemoveWithUser(passusers);
+                userspassmodel.PassUsers.RemoveWithUser(passusers);
+            }
+            else
+            {
+                Assert.Ignore("ABUserLoginPass.AddUser is supported only on Windows.");
+            }
         }
 
         [Test]
@@ -514,9 +530,9 @@ namespace AB.UserLogin.Test
             passusers.passusers_passhash = passusers_passhash;
             userspassmodel.PassUsers.Add(passusers);
 
-            Assert.True(userloginpass.RemoveUser(passusers_username));
+            Assert.That(userloginpass.RemoveUser(passusers_username), Is.EqualTo(true));
 
-            Assert.True(userspassmodel.PassUsersExtra.Any(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == "USRR"));
+            Assert.That(userspassmodel.PassUsersExtra.Any(r => r.passusers_id == passusers.passusers_id && r.passusersextra_key == "USRR"), Is.EqualTo(true));
 
             userspassmodel.PassUsers.RemoveWithUser(passusers);
         }

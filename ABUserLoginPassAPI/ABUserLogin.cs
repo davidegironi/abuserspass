@@ -8,7 +8,7 @@
 using AB.UsersPass.Model.Helpers;
 using System;
 using System.Linq;
-using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 
 namespace AB.UserLogin
 {
@@ -58,7 +58,7 @@ namespace AB.UserLogin
             LoginParams loginParams = null;
             try
             {
-                loginParams = new JavaScriptSerializer().Deserialize<LoginParams>(request);
+                loginParams = JsonConvert.DeserializeObject<LoginParams>(request);
             }
             catch
             {
@@ -173,7 +173,7 @@ namespace AB.UserLogin
             SignUpParams signUpParams = null;
             try
             {
-                signUpParams = new JavaScriptSerializer().Deserialize<SignUpParams>(request);
+                signUpParams = JsonConvert.DeserializeObject<SignUpParams>(request);
             }
             catch
             {
@@ -237,7 +237,7 @@ namespace AB.UserLogin
             SignOutParams signOutParams = null;
             try
             {
-                signOutParams = new JavaScriptSerializer().Deserialize<SignOutParams>(request);
+                signOutParams = JsonConvert.DeserializeObject<SignOutParams>(request);
             }
             catch
             {
@@ -290,7 +290,7 @@ namespace AB.UserLogin
             ChangeParameterParams changeParameterParams = null;
             try
             {
-                changeParameterParams = new JavaScriptSerializer().Deserialize<ChangeParameterParams>(request);
+                changeParameterParams = JsonConvert.DeserializeObject<ChangeParameterParams>(request);
             }
             catch
             { }
@@ -314,7 +314,7 @@ namespace AB.UserLogin
             ChangeParameterParams changeParameterParams = null;
             try
             {
-                changeParameterParams = new JavaScriptSerializer().Deserialize<ChangeParameterParams>(request);
+                changeParameterParams = JsonConvert.DeserializeObject<ChangeParameterParams>(request);
             }
             catch
             {
@@ -387,7 +387,7 @@ namespace AB.UserLogin
             RestoreParameterParams restoreParameterParams = null;
             try
             {
-                restoreParameterParams = new JavaScriptSerializer().Deserialize<RestoreParameterParams>(request);
+                restoreParameterParams = JsonConvert.DeserializeObject<RestoreParameterParams>(request);
             }
             catch
             { }
@@ -411,7 +411,7 @@ namespace AB.UserLogin
             RestoreParameterParams restoreParameterParams = null;
             try
             {
-                restoreParameterParams = new JavaScriptSerializer().Deserialize<RestoreParameterParams>(request);
+                restoreParameterParams = JsonConvert.DeserializeObject<RestoreParameterParams>(request);
             }
             catch
             {

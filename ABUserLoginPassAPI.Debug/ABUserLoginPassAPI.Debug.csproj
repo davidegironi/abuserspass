@@ -1,6 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
-    <TargetFrameworks>net452</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <RootNamespace>AB.UserLogin.Test</RootNamespace>
     <OutputType>Exe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
@@ -25,24 +25,27 @@
     </ItemGroup>
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
-  <ItemGroup>
-    <Reference Include="ABDataModel">
-      <HintPath>..\packages\Ext\ABDataModel\ABDataModel.dll</HintPath>
-    </Reference>
-    <Reference Include="ABUsersGroupsModel">
-      <HintPath>..\packages\Ext\ABUsersGroupsModel\ABUsersGroupsModel.dll</HintPath>
-    </Reference>
-    <Reference Include="IABUserLogin">
-      <HintPath>..\packages\Ext\IABUserLogin\IABUserLogin.dll</HintPath>
-    </Reference>
-    <Reference Include="System.configuration" />
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Net.Http" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ABUserLoginPassAPI\ABUserLoginPassAPI.csproj" />
-    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel2.csproj" />
+    <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32309.1" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
   </ItemGroup>
 </Project>

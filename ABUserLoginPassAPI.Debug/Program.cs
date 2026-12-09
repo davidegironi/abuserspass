@@ -1,9 +1,17 @@
 ﻿using AB.UsersPass.Model;
+#if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
+#else
+using AB.UsersPass.Model.Entity.Models;
+#endif
 using System;
 using System.Configuration;
 using System.Linq;
+#if NETFRAMEWORK
 using System.Web.Script.Serialization;
+#else
+using System.Text.Json;
+#endif
 
 namespace AB.UserLogin.Test
 {
@@ -40,7 +48,11 @@ namespace AB.UserLogin.Test
             Console.WriteLine("IsLogin:     " + userLogin.IsLogin);
 
             //add username and password
+#if NETFRAMEWORK
             userLogin.Login(new JavaScriptSerializer().Serialize(new ABUserLogin.LoginParams() { username = passusers_username, password = plainpassword }), ref errors);
+#else
+            userLogin.Login(JsonSerializer.Serialize(new ABUserLogin.LoginParams() { username = passusers_username, password = plainpassword }), ref errors);
+#endif
 
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
             Console.WriteLine("CanLogout:   " + userLogin.CanLogout);
