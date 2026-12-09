@@ -4,9 +4,9 @@
     <RootNamespace>AB.UserLogin</RootNamespace>
     <AssemblyTitle>ABUserLoginPassAPI</AssemblyTitle>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
+    <Version>1.2.32409.1</Version>
+    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
+    <FileVersion>1.2.32409.1</FileVersion>
   </PropertyGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Web.Extensions" />

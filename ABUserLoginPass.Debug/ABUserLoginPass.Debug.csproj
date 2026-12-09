@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
+<Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <NoWarn>$(NoWarn);CA1416;</NoWarn>
@@ -6,9 +6,9 @@
     <RootNamespace>AB.UserLogin.Test</RootNamespace>
     <OutputType>Exe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.30307.0</Version>
-    <AssemblyVersion>1.2.30307.0</AssemblyVersion>
-    <FileVersion>1.2.30307.0</FileVersion>
+    <Version>1.2.32409.1</Version>
+    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
+    <FileVersion>1.2.32409.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">

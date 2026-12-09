@@ -6,9 +6,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
     <ImportWindowsDesktopTargets>true</ImportWindowsDesktopTargets>
-    <Version>1.3.32325.1</Version>
-    <AssemblyVersion>1.3.32325.1</AssemblyVersion>
-    <FileVersion>1.3.32325.1</FileVersion>
+    <Version>1.2.32409.1</Version>
+    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
+    <FileVersion>1.2.32409.1</FileVersion>
     <Title>UsersPass Manager</Title>
     <Product>UsersPass Manager</Product>
     <Authors>Davide Gironi</Authors>
