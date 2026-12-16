@@ -5,10 +5,42 @@
     <RootNamespace>AB.UserLogin</RootNamespace>
     <AssemblyTitle>ABUserLoginPass</AssemblyTitle>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.32409.1</Version>
-    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
-    <FileVersion>1.2.32409.1</FileVersion>
+    <Version>1.2.32416.1</Version>
+    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
+    <FileVersion>1.2.32416.1</FileVersion>
+    <Title>User Login Pass</Title>
+    <Product>User Login Pass</Product>
+    <Description>User Login library Pass</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/abuserspass</RepositoryUrl>
+    <PackageId>AvioBrain.UserLoginPass</PackageId>
+    <PackageTags>user, login, library</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abuserspass</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_luilib.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_luilib.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />

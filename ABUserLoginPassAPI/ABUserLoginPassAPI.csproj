@@ -1,13 +1,45 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
+    <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
     <RootNamespace>AB.UserLogin</RootNamespace>
-    <AssemblyTitle>ABUserLoginPassAPI</AssemblyTitle>
+    <AssemblyTitle>ABUserLoginPassAPIAPI</AssemblyTitle>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.32409.1</Version>
-    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
-    <FileVersion>1.2.32409.1</FileVersion>
+    <Version>1.2.32416.1</Version>
+    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
+    <FileVersion>1.2.32416.1</FileVersion>
+    <Title>User Login PassAPI</Title>
+    <Product>User Login PassAPI</Product>
+    <Description>User Login library PassAPI</Description>
+    <Authors>Davide Gironi</Authors>
+    <Company>AvioBrain</Company>
+    <Copyright>Copyright (c) Davide Gironi, 2015</Copyright>
+    <RepositoryUrl>https://github.com/davidegironi/abuserspass</RepositoryUrl>
+    <PackageId>AvioBrain.UserLoginPassAPI</PackageId>
+    <PackageTags>user, login, library</PackageTags>
+    <PackageProjectUrl>https://github.com/davidegironi/abuserspass</PackageProjectUrl>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <PackageIcon>ico_luilib.png</PackageIcon>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryType>git</RepositoryType>
   </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\License\LICENSE">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="..\README.md" Link="README.md">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+    <None Include="Resources\Images\ico_luilib.png">
+      <Pack>True</Pack>
+      <PackagePath>
+      </PackagePath>
+    </None>
+  </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <Reference Include="System.Web.Extensions" />
     <Reference Include="System.Data.DataSetExtensions" />
@@ -18,9 +50,11 @@
     <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="..\ABUserLoginPass\ABUserLoginPass.cs" Link="ABUserLoginPass.cs" />
-    <Compile Include="..\ABUsersPassModel\Helpers\ABUserPassExtraKeys.cs" Link="ABUserPassExtraKeys.cs" />
-    <Compile Include="..\ABUsersPassModel\Helpers\ABUsersPassPassword.cs" Link="ABUsersPassPassword.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ABUserLoginPass\ABUserLoginPass.csproj">
+      <PrivateAssets>all</PrivateAssets>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32309.1" />

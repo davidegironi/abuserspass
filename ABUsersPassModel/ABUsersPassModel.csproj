@@ -5,10 +5,10 @@
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.UsersPass.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32409.1</Version>
-    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
-    <FileVersion>1.2.32409.1</FileVersion>
-    <PackageVersion>1.2.32409.1</PackageVersion>
+    <Version>1.2.32416.1</Version>
+    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
+    <FileVersion>1.2.32416.1</FileVersion>
+    <PackageVersion>1.2.32416.1</PackageVersion>
     <AssemblyTitle>ABUsersPassModel</AssemblyTitle>
     <Title>UsersPass model</Title>
     <Product>UsersPass model</Product>

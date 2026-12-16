@@ -1,4 +1,6 @@
-﻿using AB.UsersPass.Model;
+﻿extern alias UserLoginCore;
+
+using AB.UsersPass.Model;
 #if NETFRAMEWORK
 using AB.UsersPass.Model.Entity;
 #else
@@ -30,7 +32,7 @@ namespace AB.UserLogin.Test
 
             string passusers_username = GetRandomString(8);
             string passusers_name = passusers_username;
-            string passusers_passhash = ABUserLoginPass.HashPassword(plainpassword);
+            string passusers_passhash = UserLoginCore::AB.UserLogin.ABUserLoginPass.HashPassword(plainpassword);
 
             ugp_passusers passusers = new ugp_passusers();
             passusers.passusers_username = passusers_username;

@@ -4,9 +4,9 @@
     <RootNamespace>AB.UsersPass.Service</RootNamespace>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32409.1</Version>
-    <AssemblyVersion>1.2.32409.1</AssemblyVersion>
-    <FileVersion>1.2.32409.1</FileVersion>
+    <Version>1.2.32416.1</Version>
+    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
+    <FileVersion>1.2.32416.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\License\LICENSE">
