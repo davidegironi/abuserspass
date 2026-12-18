@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk;Microsoft.NET.Sdk.Publish">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0-windows</TargetFrameworks>
-    <NoWarn>$(NoWarn);CA1416;</NoWarn>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
     <RootNamespace>AB.UserLogin.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <Version>1.2.32418.1</Version>
