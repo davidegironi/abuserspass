@@ -5,9 +5,9 @@
     <RootNamespace>AB.UserLogin</RootNamespace>
     <AssemblyTitle>ABUserLoginPass</AssemblyTitle>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.32416.1</Version>
-    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
-    <FileVersion>1.2.32416.1</FileVersion>
+    <Version>1.2.32418.1</Version>
+    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
+    <FileVersion>1.2.32418.1</FileVersion>
     <Title>User Login Pass</Title>
     <Product>User Login Pass</Product>
     <Description>User Login library Pass</Description>
@@ -58,6 +58,6 @@
     <Content Include="user_login.ico" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32309.1" />
+    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32417.1" />
   </ItemGroup>
 </Project>

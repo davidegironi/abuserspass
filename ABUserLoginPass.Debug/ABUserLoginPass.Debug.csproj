@@ -6,9 +6,9 @@
     <RootNamespace>AB.UserLogin.Test</RootNamespace>
     <OutputType>Exe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32416.1</Version>
-    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
-    <FileVersion>1.2.32416.1</FileVersion>
+    <Version>1.2.32418.1</Version>
+    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
+    <FileVersion>1.2.32418.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.Debug.config">
@@ -35,17 +35,17 @@
     <Reference Include="System.Configuration" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0-windows'">
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
+    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\ABUserLoginPass\ABUserLoginPass.csproj" />
     <ProjectReference Include="..\ABUsersPassModel\ABUsersPassModel.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32309.1" />
-    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
+    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32417.1" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32418.1" />
   </ItemGroup>
 </Project>

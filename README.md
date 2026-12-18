@@ -1,7 +1,7 @@
 About
 ===
 
-**ABUserPass** module help the user login mechanism over .NET.
+**ABUsersPass** provides password-based login and account-management components for .NET applications.
 
 ## Development
 

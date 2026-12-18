@@ -5,10 +5,10 @@
     <LangVersion>8.0</LangVersion>
     <RootNamespace>AB.UsersPass.Model</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32416.1</Version>
-    <AssemblyVersion>1.2.32416.1</AssemblyVersion>
-    <FileVersion>1.2.32416.1</FileVersion>
-    <PackageVersion>1.2.32416.1</PackageVersion>
+    <Version>1.2.32418.1</Version>
+    <AssemblyVersion>1.2.32418.1</AssemblyVersion>
+    <FileVersion>1.2.32418.1</FileVersion>
+    <PackageVersion>1.2.32418.1</PackageVersion>
     <AssemblyTitle>ABUsersPassModel</AssemblyTitle>
     <Title>UsersPass model</Title>
     <Product>UsersPass model</Product>
@@ -51,9 +51,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32305.1" />
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32305.1" />
-    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32325.1" />
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
     <PackageReference Include="EntityFramework" Version="6.5.2" />
@@ -70,13 +70,11 @@
     <None Include="..\ABUsersPassModelEFFramework\Model_userspass.tt" Link="Entity\Framework\Model_userspass.tt" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'netcoreapp3.1'">
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="6.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="5.0.0" />
     <Compile Include="..\ABUsersPassModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'">
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.32" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.0" />
     <Compile Include="..\ABUsersPassModelEFCore\Entity\**\*.cs" Link="Entity\Core\%(RecursiveDir)%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
