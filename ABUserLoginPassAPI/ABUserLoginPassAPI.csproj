@@ -57,7 +57,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32417.1" />
+    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32418.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 </Project>

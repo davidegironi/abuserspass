@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net472;netcoreapp3.1;net8.0</TargetFrameworks>
     <LangVersion>8.0</LangVersion>
@@ -20,7 +20,7 @@
     <PackageTags>datamodel, userspass</PackageTags>
     <PackageProjectUrl>https://github.com/davidegironi/abuserspass</PackageProjectUrl>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-    <PackageIcon>ico_mupgui.png</PackageIcon>
+    <PackageIcon>ico_muplib.png</PackageIcon>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryType>git</RepositoryType>
@@ -43,15 +43,15 @@
       <PackagePath>
       </PackagePath>
     </None>
-    <None Include="Resources\Images\ico_mupgui.png">
+    <None Include="Resources\Images\ico_muplib.png">
       <Pack>True</Pack>
       <PackagePath>
       </PackagePath>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32417.1" />
-    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32417.1" />
+    <PackageReference Include="AvioBrain.DataModel" Version="1.2.32418.1" />
+    <PackageReference Include="AvioBrain.LinqDataModel" Version="1.2.32418.1" />
     <PackageReference Include="AvioBrain.UsersGroupsModel" Version="1.3.32418.1" />
   </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net472'">
