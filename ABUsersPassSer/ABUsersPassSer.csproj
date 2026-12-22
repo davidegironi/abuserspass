@@ -4,9 +4,9 @@
     <RootNamespace>AB.UsersPass.Service</RootNamespace>
     <OutputType>WinExe</OutputType>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32420.1</Version>
-    <AssemblyVersion>1.2.32420.1</AssemblyVersion>
-    <FileVersion>1.2.32420.1</FileVersion>
+    <Version>1.2.32421.1</Version>
+    <AssemblyVersion>1.2.32421.1</AssemblyVersion>
+    <FileVersion>1.2.32421.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\License\LICENSE">
@@ -26,6 +26,9 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <None Update="App.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="App.Debug.config">
       <DependentUpon>App.config</DependentUpon>
     </None>
@@ -43,7 +46,7 @@
     <TransformXml Source="App.config" Destination="$(IntermediateOutputPath)$(TargetFileName).config" Transform="App.$(Configuration).config" />
   </Target>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.Service" Version="1.2.32420.1" />
+    <PackageReference Include="AvioBrain.Service" Version="1.2.32421.1" />
     <PackageReference Include="log4net" Version="3.6.0" />
     <PackageReference Include="NCrontab" Version="3.4.0" />
   </ItemGroup>
