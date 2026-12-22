@@ -4,9 +4,9 @@
     <NoWarn>$(NoWarn);CA1416</NoWarn>
     <RootNamespace>AB.UserLogin.Test</RootNamespace>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version>1.2.32421.1</Version>
-    <AssemblyVersion>1.2.32421.1</AssemblyVersion>
-    <FileVersion>1.2.32421.1</FileVersion>
+    <Version>1.2.32422.1</Version>
+    <AssemblyVersion>1.2.32422.1</AssemblyVersion>
+    <FileVersion>1.2.32422.1</FileVersion>
   </PropertyGroup>
   <ItemGroup>
     <None Update="App.config" />

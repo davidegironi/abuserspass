@@ -4,9 +4,9 @@
     <RootNamespace>AB.UserLogin</RootNamespace>
     <AssemblyTitle>ABUserLoginPassAPIAPI</AssemblyTitle>
     <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
-    <Version>1.2.32421.1</Version>
-    <AssemblyVersion>1.2.32421.1</AssemblyVersion>
-    <FileVersion>1.2.32421.1</FileVersion>
+    <Version>1.2.32422.1</Version>
+    <AssemblyVersion>1.2.32422.1</AssemblyVersion>
+    <FileVersion>1.2.32422.1</FileVersion>
     <Title>User Login PassAPI</Title>
     <Product>User Login PassAPI</Product>
     <Description>User Login library PassAPI</Description>
@@ -57,7 +57,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32421.1" />
+    <PackageReference Include="AvioBrain.UserLoginInterface" Version="1.3.32422.1" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
   </ItemGroup>
 </Project>
